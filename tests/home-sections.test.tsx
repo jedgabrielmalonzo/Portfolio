@@ -1,0 +1,176 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
+import { TechStackSection } from "@/components/sections/TechStackSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { PortfolioShell } from "@/components/PortfolioShell";
+import { PROJECTS } from "@/data/projects";
+import { buildFallbackGithubPayload, mergeGithubStats } from "@/lib/portfolio";
+
+describe("ExperienceSection", () => {
+  it("renders all 3 experience roles, 7 certifications, and switches to 4 seminars", () => {
+    render(<ExperienceSection />);
+
+    expect(
+      screen.getByText(/Main Developer & Academic Project Team Leader — FurFeel/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Main Developer — Inventory Management System/i)
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Member — AWS Student Organization/i)).toBeInTheDocument();
+
+    expect(screen.getAllByTestId("cert-card")).toHaveLength(7);
+    expect(
+      screen.getByText(/SAP Certified – SAP Generative AI Developer – ABAP Cloud/i)
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("tab", { name: /Seminars \(4\)/i }));
+    expect(screen.getAllByTestId("seminar-card")).toHaveLength(4);
+    expect(
+      screen.getByText(/T\.I\.P\. TechX Summit 2026: Creating What's Next/i)
+    ).toBeInTheDocument();
+  });
+});
+
+describe("TechStackSection", () => {
+  it("renders Tajmirul-style 2-column categories without MY STACK badge and uses vector icons", () => {
+    const { container } = render(<TechStackSection />);
+
+    expect(screen.queryByText(/MY STACK/i)).not.toBeInTheDocument();
+    expect(screen.getByText("FRONTEND")).toBeInTheDocument();
+    expect(screen.getByText("MOBILE & IOT")).toBeInTheDocument();
+    expect(screen.getByText("BACKEND & DB")).toBeInTheDocument();
+    expect(screen.getByText("AI & TOOLS")).toBeInTheDocument();
+
+    expect(screen.getByText("TypeScript")).toBeInTheDocument();
+    expect(screen.getByText("Flutter")).toBeInTheDocument();
+    expect(screen.getByText("ESP32")).toBeInTheDocument();
+    expect(screen.getByText("PostgreSQL")).toBeInTheDocument();
+    expect(screen.getByText("Gemini AI")).toBeInTheDocument();
+
+    // Ensure every tech icon uses geometric SVG paths/shapes rather than fallback <text> badges
+    expect(container.querySelectorAll("svg text")).toHaveLength(0);
+  });
+
+  it("wraps PortfolioShell cleanly with reduced-motion accessibility", () => {
+    const enriched = mergeGithubStats(PROJECTS, buildFallbackGithubPayload(27));
+    render(<PortfolioShell publicReposCount={27} projects={enriched} />);
+    expect(screen.getByText("TECH")).toBeInTheDocument();
+    expect(screen.queryByText(/Available for OJT/i)).not.toBeInTheDocument();
+  });
+});
+
+describe("ContactSection", () => {
+  const originalFetch = global.fetch;
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+    vi.restoreAllMocks();
+  });
+
+  it("shows validation error on short message without calling fetch", () => {
+    const fetchSpy = vi.fn();
+    global.fetch = fetchSpy as typeof fetch;
+
+    render(<ContactSection />);
+    expect(
+      screen.queryByText(/Open to OJT internships/i)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/jedgabrielmalonzo@gmail\.com/i)
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/Inquiry Topic/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Freelance \/ Collab/i)).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Name/i), {
+      target: { value: "Alex Rivera" },
+    });
+    fireEvent.change(screen.getByLabelText(/Email/i), {
+      target: { value: "alex@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText(/Message/i), {
+      target: { value: "Hi" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Send Message/i }));
+
+    expect(
+      screen.getByText(/Please share at least 10 characters/i)
+    ).toBeInTheDocument();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("submits valid contact inquiry to /api/contact and displays success banner", async () => {
+    global.fetch = vi.fn(async () =>
+      new Response(JSON.stringify({ ok: true }), { status: 200 })
+    ) as typeof fetch;
+
+    render(<ContactSection />);
+    expect(
+      screen.queryByText(/Open to OJT internships/i)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/jedgabrielmalonzo@gmail\.com/i)
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/Inquiry Topic/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Freelance \/ Collab/i)).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Name/i), {
+      target: { value: "Alex Rivera" },
+    });
+    fireEvent.change(screen.getByLabelText(/Email/i), {
+      target: { value: "alex@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText(/Message/i), {
+      target: {
+        value: "We have an OJT software engineering opening starting next month.",
+      },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Send Message/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("status")).toHaveTextContent(/Message sent/i);
+    });
+    expect(global.fetch).toHaveBeenCalledWith(
+      "/api/contact",
+      expect.objectContaining({ method: "POST" })
+    );
+  });
+
+  it("surfaces server error feedback when /api/contact returns 429", async () => {
+    global.fetch = vi.fn(async () =>
+      new Response(
+        JSON.stringify({ ok: false, message: "Too many messages sent recently." }),
+        { status: 429 }
+      )
+    ) as typeof fetch;
+
+    render(<ContactSection />);
+    expect(
+      screen.queryByText(/Open to OJT internships/i)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/jedgabrielmalonzo@gmail\.com/i)
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/Inquiry Topic/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Freelance \/ Collab/i)).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Name/i), {
+      target: { value: "Alex Rivera" },
+    });
+    fireEvent.change(screen.getByLabelText(/Email/i), {
+      target: { value: "alex@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText(/Message/i), {
+      target: {
+        value: "Following up on a full-stack collaboration opportunity.",
+      },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Send Message/i }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        /Too many messages sent recently/i
+      );
+    });
+  });
+});

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #151312;
+  --color-surface: #1c1a19;
+  --color-surface-elevated: #23201e;
+  --color-ink: #ffffff;
+  --color-muted: #998f8f;
+  --color-subtle: #6a6b6e;
+  --color-accent-orange: #f46c38;
+  --color-accent-lime: #c5ff41;
+  --color-card-light: #ffffff;
+  --color-tile-warm: #faf7f3;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #151312;
+    color: #ffffff;
+  }
+
+  body {
+    background-color: #151312;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[data-custom-crosshair="active"],
+  html[data-custom-crosshair="active"] * {
+    cursor: none !important;
+  }
+
+  ::selection {
+    background-color: #f46c38;
+    color: #151312;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #151312 !important;
+  }
+}

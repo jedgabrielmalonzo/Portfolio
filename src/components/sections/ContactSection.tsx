@@ -1,0 +1,196 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { Loader2, Send } from "lucide-react";
+import { contactSchema } from "@/lib/contact-schema";
+
+export function ContactSection() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [company, setCompany] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatusMessage(null);
+    setErrorMessage(null);
+
+    const check = contactSchema.safeParse({
+      name,
+      email,
+      message,
+      company,
+    });
+
+    if (!check.success) {
+      const firstIssue = check.error.issues[0]?.message;
+      setErrorMessage(firstIssue || "Please review the fields and try again.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(check.data),
+      });
+      const json = (await response.json()) as {
+        ok?: boolean;
+        message?: string;
+        simulated?: boolean;
+      };
+
+      if (!response.ok || !json.ok) {
+        setErrorMessage(
+          json.message || "Unable to send your message right now."
+        );
+        return;
+      }
+
+      setStatusMessage(
+        json.simulated
+          ? "Message sent (local dev mode logged). Thanks for reaching out!"
+          : "Message sent! Jed will get back to you shortly."
+      );
+      setName("");
+      setEmail("");
+      setMessage("");
+      setCompany("");
+    } catch {
+      setErrorMessage(
+        "Network error sending your message. Please try again shortly."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <section id="contact" className="scroll-mt-28">
+      <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl">
+        <span className="block text-white">LET&apos;S WORK</span>
+        <span className="block text-[#6a6b6e]">TOGETHER</span>
+      </h2>
+
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="mt-8 space-y-5 rounded-3xl border border-white/[0.08] bg-[#1c1a19] p-6 sm:p-8"
+      >
+        {/* Hidden Honeypot */}
+        <div className="sr-only" aria-hidden="true">
+          <label htmlFor="contact-company">Company</label>
+          <input
+            id="contact-company"
+            name="company"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="contact-name"
+              className="block font-mono text-xs font-medium uppercase tracking-wider text-[#998f8f]"
+            >
+              Name
+            </label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              required
+              placeholder="Your Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="mt-2 w-full rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#f46c38] focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="contact-email"
+              className="block font-mono text-xs font-medium uppercase tracking-wider text-[#998f8f]"
+            >
+              Email
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              placeholder="you@company.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="mt-2 w-full rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#f46c38] focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="contact-message"
+            className="block font-mono text-xs font-medium uppercase tracking-wider text-[#998f8f]"
+          >
+            Message
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows={4}
+            required
+            placeholder="Tell me about the role, project, or collaboration..."
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#f46c38] focus:outline-none"
+          />
+        </div>
+
+        {errorMessage && (
+          <p
+            role="alert"
+            className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300"
+          >
+            {errorMessage}
+          </p>
+        )}
+
+        {statusMessage && (
+          <p
+            role="status"
+            className="rounded-xl border border-[#c5ff41]/40 bg-[#c5ff41]/10 px-4 py-2.5 text-sm text-[#c5ff41]"
+          >
+            {statusMessage}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={submitting}
+          data-cursor="interactive"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f46c38] px-6 py-3.5 text-sm font-bold text-[#151312] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Sending...
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" />
+              Send Message
+            </>
+          )}
+        </button>
+      </form>
+    </section>
+  );
+}

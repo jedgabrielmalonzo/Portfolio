@@ -1,0 +1,169 @@
+"use client";
+
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Bot,
+  Cpu,
+  Gamepad2,
+  Globe,
+  ShoppingBag,
+  Smartphone,
+  Ticket,
+  Warehouse,
+} from "lucide-react";
+import { ProjectModal } from "@/components/sections/ProjectModal";
+import { filterProjectsByCategory } from "@/lib/portfolio";
+import { cn } from "@/lib/utils";
+import type { EnrichedProject, ProjectCategory } from "@/types/portfolio";
+
+const FILTER_TABS: Array<ProjectCategory | "All"> = [
+  "All",
+  "IoT & Mobile",
+  "Full-Stack Web",
+  "AI & Games",
+];
+
+function getProjectIcon(slug: string) {
+  switch (slug) {
+    case "furfeel":
+      return Cpu;
+    case "resumate":
+      return Bot;
+    case "saferide":
+      return Smartphone;
+    case "hydrogate":
+      return Cpu;
+    case "jayjef-ims":
+      return Warehouse;
+    case "peakph-commerce":
+      return ShoppingBag;
+    case "aurora-box":
+      return Ticket;
+    case "classroom-confidential":
+      return Gamepad2;
+    default:
+      return Globe;
+  }
+}
+
+export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | "All">("All");
+  const [activeProject, setActiveProject] = useState<EnrichedProject | null>(null);
+
+  const visibleProjects = filterProjectsByCategory(projects, selectedCategory);
+
+  return (
+    <section id="projects" className="scroll-mt-28">
+      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl">
+          <span className="block text-white">RECENT</span>
+          <span className="block text-[#6a6b6e]">PROJECTS</span>
+        </h2>
+
+        {/* Filter Pills */}
+        <div
+          role="group"
+          aria-label="Filter projects by category"
+          className="flex flex-wrap gap-1.5 rounded-2xl border border-white/10 bg-[#1c1a19] p-1"
+        >
+          {FILTER_TABS.map((tab) => {
+            const active = selectedCategory === tab;
+            return (
+              <button
+                key={tab}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setSelectedCategory(tab)}
+                data-cursor="interactive"
+                className={cn(
+                  "relative rounded-xl px-3 py-1.5 text-xs font-medium transition-colors",
+                  active ? "text-[#151312]" : "text-[#998f8f] hover:text-white"
+                )}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="project-filter-pill"
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    className="absolute inset-0 rounded-xl bg-[#f46c38]"
+                  />
+                )}
+                <span className="relative z-10">{tab}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Sawad Horizontal Project List */}
+      <div className="mt-8 space-y-4">
+        {visibleProjects.map((project, idx) => {
+          const Icon = getProjectIcon(project.slug);
+          return (
+            <motion.button
+              key={project.slug}
+              type="button"
+              data-testid="project-card"
+              aria-label={`Open project details for ${project.title}`}
+              onClick={() => setActiveProject(project)}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.35, delay: idx * 0.04 }}
+              data-cursor="interactive"
+              className="group flex w-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 text-left transition-colors hover:border-[#f46c38]/40 hover:bg-[#23201e] sm:gap-6 sm:p-5"
+            >
+              {/* Left Thumbnail Badge */}
+              <div
+                className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl text-[#151312] sm:h-20 sm:w-20"
+                style={{ backgroundColor: project.accentColor }}
+              >
+                <Icon className="h-6 w-6 stroke-[1.9]" />
+                <span className="mt-1 font-mono text-[10px] font-bold">
+                  {project.year}
+                </span>
+              </div>
+
+              {/* Project Details */}
+              <div className="min-w-0 flex-1">
+                <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
+                  {project.title}
+                </h3>
+                <p className="mt-1 line-clamp-1 text-sm text-[#998f8f]">
+                  {project.subtitle}
+                </p>
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 font-mono text-[11px] text-[#f46c38]">
+                    {project.role}
+                  </span>
+                  {project.technologies.slice(0, 3).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-white/10 bg-[#151312] px-2 py-0.5 font-mono text-[11px] text-[#c9c2c2]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  {project.technologies.length > 3 && (
+                    <span className="font-mono text-[11px] text-[#6a6b6e]">
+                      +{project.technologies.length - 3}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* Right Diagonal Arrow */}
+              <ArrowUpRight className="h-5 w-5 shrink-0 text-[#f46c38] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </motion.button>
+          );
+        })}
+      </div>
+
+      <ProjectModal
+        project={activeProject}
+        onClose={() => setActiveProject(null)}
+      />
+    </section>
+  );
+}

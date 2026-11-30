@@ -1,0 +1,181 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ExternalLink, Github, X } from "lucide-react";
+import type { EnrichedProject } from "@/types/portfolio";
+
+interface ProjectModalProps {
+  project: EnrichedProject | null;
+  onClose: () => void;
+}
+
+export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!project) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 0);
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key === "Tab" && dialogRef.current) {
+        const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus();
+    };
+  }, [project, onClose]);
+
+  return (
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+        >
+          <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            tabIndex={-1}
+            initial={{ opacity: 0, y: 20, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-[#1c1a19] p-6 text-white shadow-2xl focus:outline-none sm:p-8"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#998f8f]">
+                  <span
+                    className="rounded-full px-2.5 py-0.5 font-semibold text-[#151312]"
+                    style={{ backgroundColor: project.accentColor }}
+                  >
+                    {project.category}
+                  </span>
+                  <span>{project.year}</span>
+                </div>
+                <h3
+                  id="project-modal-title"
+                  className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
+                >
+                  {project.title}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-[#f46c38]">
+                  {project.subtitle}
+                </p>
+              </div>
+
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={onClose}
+                aria-label="Close modal"
+                data-cursor="interactive"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#998f8f] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f46c38]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-5 rounded-xl border border-white/10 bg-[#151312]/80 px-4 py-3 text-sm">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#998f8f]">
+                Role:{" "}
+              </span>
+              <span className="font-medium text-white">{project.role}</span>
+            </div>
+
+            <p className="mt-5 text-sm leading-relaxed text-[#d6d0d0] sm:text-base">
+              {project.summary}
+            </p>
+
+            <div className="mt-6">
+              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#998f8f]">
+                Key Engineering Contributions
+              </h4>
+              <ul className="mt-3 space-y-2 text-sm text-[#d6d0d0]">
+                {project.highlights.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-2.5">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f46c38]" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-6">
+              <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-[#998f8f]">
+                Technologies
+              </h4>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-white"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+              <span className="font-mono text-xs text-[#998f8f]">
+                {project.repoFullName}
+              </span>
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="interactive"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#f46c38] px-4 py-2.5 text-sm font-semibold text-[#151312] transition-opacity hover:opacity-90"
+              >
+                <Github className="h-4 w-4" />
+                View Repository on GitHub
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
