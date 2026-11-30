@@ -76,15 +76,25 @@ describe("TechStackSection", () => {
 
     expect(screen.getByText("JavaScript")).toBeInTheDocument();
     expect(screen.getByText("TypeScript")).toBeInTheDocument();
+    expect(screen.getByText("Next.js")).toBeInTheDocument();
     expect(screen.getByText("Flutter")).toBeInTheDocument();
+    expect(screen.getByText("PostgreSQL")).toBeInTheDocument();
     expect(screen.getByText("Supabase")).toBeInTheDocument();
     expect(screen.getByText("Firebase Firestore")).toBeInTheDocument();
     expect(screen.getByText("Visual Studio Code")).toBeInTheDocument();
+    expect(screen.getByText("ESP32")).toBeInTheDocument();
+    expect(screen.getByText("Gemini AI")).toBeInTheDocument();
     expect(screen.getByText("Kali Linux")).toBeInTheDocument();
     expect(screen.getByText("Anaconda")).toBeInTheDocument();
 
     // Ensure every tech icon uses geometric SVG paths/shapes rather than fallback <text> badges
     expect(container.querySelectorAll("svg text")).toHaveLength(0);
+  });
+
+  it("contains no duplicate tech names across all stack categories", async () => {
+    const { STACK_CATEGORIES } = await import("@/data/stack");
+    const names = STACK_CATEGORIES.flatMap((c) => c.items.map((i) => i.name.toLowerCase()));
+    expect(new Set(names).size).toBe(names.length);
   });
 
   it("wraps PortfolioShell cleanly with reduced-motion accessibility", () => {
