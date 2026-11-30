@@ -108,7 +108,11 @@ export type TechIconKey =
   | "unity"
   | "git"
   | "github"
-  | "vscode";
+  | "vscode"
+  | "ml"
+  | "iotsensors"
+  | "googleoauth"
+  | "paypal";
 
 export interface StackTool {
   name: string;
