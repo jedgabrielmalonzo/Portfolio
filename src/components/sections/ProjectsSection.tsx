@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -31,7 +32,7 @@ function getProjectIcon(slug: string) {
       return Cpu;
     case "resumate":
       return Bot;
-    case "saferide":
+    case "parago":
       return Smartphone;
     case "hydrogate":
       return Cpu;
@@ -118,19 +119,31 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
               transition={{ duration: 0.4, delay: idx * 0.04, ease: "easeInOut" }}
               className="group flex w-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 text-left transition-colors hover:border-[#4A90E2]/45 hover:bg-[#23201e] sm:gap-6 sm:p-5"
             >
-              {/* Left Thumbnail Badge */}
-              <div
-                className={cn(
-                  "flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl sm:h-20 sm:w-20",
-                  project.accentColor === "#00509d" ? "text-white" : "text-[#151312]"
-                )}
-                style={{ backgroundColor: project.accentColor }}
-              >
-                <Icon className="h-6 w-6 stroke-[1.9]" />
-                <span className="mt-1 font-mono text-[10px] font-bold">
-                  {project.year}
-                </span>
-              </div>
+              {/* Left Thumbnail Logo / Fallback Icon */}
+              {project.logoSrc ? (
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#151312] sm:h-20 sm:w-20">
+                  <Image
+                    src={project.logoSrc}
+                    alt={`${project.title} logo`}
+                    fill
+                    unoptimized
+                    className="object-cover"
+                  />
+                </div>
+              ) : (
+                <div
+                  className={cn(
+                    "flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl sm:h-20 sm:w-20",
+                    project.accentColor === "#00509d" ? "text-white" : "text-[#151312]"
+                  )}
+                  style={{ backgroundColor: project.accentColor }}
+                >
+                  <Icon className="h-6 w-6 stroke-[1.9]" />
+                  <span className="mt-1 font-mono text-[10px] font-bold">
+                    {project.year}
+                  </span>
+                </div>
+              )}
 
               {/* Project Details */}
               <div className="min-w-0 flex-1">
@@ -142,7 +155,7 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                   <span className="mr-1 font-mono text-[11px] text-[#4A90E2]">
-                    {project.role}
+                    {project.logoSrc ? `${project.role} · ${project.year}` : project.role}
                   </span>
                   {project.technologies.slice(0, 3).map((tech) => (
                     <span

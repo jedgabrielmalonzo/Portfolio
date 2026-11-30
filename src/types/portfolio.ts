@@ -36,6 +36,7 @@ export interface ProjectItem {
   githubUrl: string;
   fallbackStars: number;
   accentColor: string;
+  logoSrc?: string;
   featured: boolean;
 }
 

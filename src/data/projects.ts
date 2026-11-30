@@ -20,6 +20,7 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/jedgabrielmalonzo/furfeel-capstone",
     fallbackStars: 0,
     accentColor: "#00509d",
+    logoSrc: "/images/projects/furfeel.png",
     featured: true,
   },
   {
@@ -41,11 +42,12 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/jedgabrielmalonzo/ResuMate-AI-Resume-Builder",
     fallbackStars: 1,
     accentColor: "#4A90E2",
+    logoSrc: "/images/projects/resumate.png",
     featured: true,
   },
   {
-    slug: "saferide",
-    title: "SafeRide",
+    slug: "parago",
+    title: "ParaGo",
     subtitle: "IoT-Based Passenger Safety Monitoring System",
     category: "IoT & Mobile",
     role: "Backend Developer",
@@ -61,6 +63,7 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/jedgabrielmalonzo/saferide-iot-app",
     fallbackStars: 1,
     accentColor: "#00509d",
+    logoSrc: "/images/projects/parago.png",
     featured: true,
   },
   {
@@ -81,6 +84,7 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/KingAB004/Hydro-Gate-Iot",
     fallbackStars: 2,
     accentColor: "#4A90E2",
+    logoSrc: "/images/projects/hydrogate.png",
     featured: true,
   },
   {
@@ -102,6 +106,7 @@ export const PROJECTS: ProjectItem[] = [
       "https://github.com/jedgabrielmalonzo/JayJef-Auto-Parts-and-Supplies-Inventory-Management-System",
     fallbackStars: 0,
     accentColor: "#00509d",
+    logoSrc: "/images/projects/jayjef-ims.png",
     featured: true,
   },
   {
@@ -122,6 +127,7 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/jedgabrielmalonzo/PeakPh_Commerce-Secure",
     fallbackStars: 0,
     accentColor: "#4A90E2",
+    logoSrc: "/images/projects/peakph-commerce.png",
     featured: false,
   },
   {
@@ -142,6 +148,7 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/jedgabrielmalonzo/AuroraBoxTickets-Ticketing-System",
     fallbackStars: 0,
     accentColor: "#00509d",
+    logoSrc: "/images/projects/aurora-box.png",
     featured: true,
   },
   {
@@ -162,6 +169,7 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/jedgabrielmalonzo/Classroom-Confidential-Unity-Game",
     fallbackStars: 0,
     accentColor: "#4A90E2",
+    logoSrc: "/images/projects/classroom-confidential.jpg",
     featured: false,
   },
 ];

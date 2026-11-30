@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ProfileCard } from "@/components/sections/ProfileCard";
@@ -124,11 +126,45 @@ describe("ProjectsSection and ProjectModal", () => {
     buildFallbackGithubPayload(27)
   );
 
-  it("renders all 8 CV projects without star badges and filters accurately by category tab", () => {
+  it("renders all 8 CV projects with actual project logos and filters accurately by category tab", () => {
     render(<ProjectsSection projects={enrichedProjects} />);
 
     expect(screen.getAllByTestId("project-card")).toHaveLength(8);
     expect(screen.queryByTestId("project-star-badge")).not.toBeInTheDocument();
+
+    expect(screen.getByAltText("FurFeel logo")).toHaveAttribute(
+      "src",
+      "/images/projects/furfeel.png"
+    );
+    expect(screen.getByAltText("ResuMate logo")).toHaveAttribute(
+      "src",
+      "/images/projects/resumate.png"
+    );
+    expect(screen.getByAltText("ParaGo logo")).toHaveAttribute(
+      "src",
+      "/images/projects/parago.png"
+    );
+    expect(screen.getByAltText("HydroGate logo")).toHaveAttribute(
+      "src",
+      "/images/projects/hydrogate.png"
+    );
+    expect(screen.getByAltText("JayJef Auto Parts IMS logo")).toHaveAttribute(
+      "src",
+      "/images/projects/jayjef-ims.png"
+    );
+    expect(screen.getByAltText("PeakPH Commerce logo")).toHaveAttribute(
+      "src",
+      "/images/projects/peakph-commerce.png"
+    );
+    expect(screen.getByAltText("Aurora Box logo")).toHaveAttribute(
+      "src",
+      "/images/projects/aurora-box.png"
+    );
+    expect(screen.getByAltText("Classroom Confidential logo")).toHaveAttribute(
+      "src",
+      "/images/projects/classroom-confidential.jpg"
+    );
+    expect(fs.existsSync(path.resolve(process.cwd(), "src/app/icon.png"))).toBe(true);
 
     fireEvent.click(screen.getByRole("button", { name: "Full-Stack Web" }));
     expect(screen.getAllByTestId("project-card")).toHaveLength(3);
