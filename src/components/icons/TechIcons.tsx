@@ -391,5 +391,94 @@ export function TechIcon({ icon, className = "h-7 w-7" }: TechIconProps) {
           <path d="M21.5 10.5L14.8 16L21.5 21.5V10.5Z" fill="#0F172A" />
         </svg>
       );
+
+    case "ml":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#1E1B4B" />
+          <path d="M10 11L16 16M10 21L16 16M22 11L16 16M22 21L16 16M10 11V21M22 11V21" stroke="#818CF8" strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="10" cy="11" r="2.2" fill="#38BDF8" />
+          <circle cx="10" cy="21" r="2.2" fill="#38BDF8" />
+          <circle cx="16" cy="16" r="2.6" fill="#C084FC" />
+          <circle cx="22" cy="11" r="2.2" fill="#38BDF8" />
+          <circle cx="22" cy="21" r="2.2" fill="#38BDF8" />
+        </svg>
+      );
+
+    case "iotsensors":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#0C2438" />
+          <circle cx="16" cy="19" r="2.5" fill="#38BDF8" />
+          <path d="M16 21.5V25.5" stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M11.8 15.2C14.1 12.9 17.9 12.9 20.2 15.2" stroke="#60A5FA" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M8.5 12C12.6 7.9 19.4 7.9 23.5 12" stroke="#93C5FD" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+
+    case "googleoauth":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <circle cx="16" cy="16" r="14.5" fill="#FFFFFF" />
+          <path d="M24.2 16.2C24.2 15.5 24.1 14.9 24 14.3H16V17.7H20.6C20.4 18.8 19.8 19.7 18.8 20.3V22.5H21.7C23.3 21 24.2 18.8 24.2 16.2Z" fill="#4285F4" />
+          <path d="M16 24.5C18.3 24.5 20.2 23.7 21.7 22.5L18.8 20.3C18 20.8 17.1 21.1 16 21.1C13.8 21.1 11.9 19.6 11.2 17.6H8.3V19.9C9.7 22.7 12.6 24.5 16 24.5Z" fill="#34A853" />
+          <path d="M11.2 17.6C11 17.1 10.9 16.6 10.9 16C10.9 15.4 11 14.9 11.2 14.4V12.1H8.3C7.7 13.3 7.4 14.6 7.4 16C7.4 17.4 7.7 18.7 8.3 19.9L11.2 17.6Z" fill="#FBBC05" />
+          <path d="M16 10.9C17.3 10.9 18.4 11.3 19.3 12.2L21.8 9.7C20.2 8.3 18.3 7.5 16 7.5C12.6 7.5 9.7 9.3 8.3 12.1L11.2 14.4C11.9 12.4 13.8 10.9 16 10.9Z" fill="#EA4335" />
+        </svg>
+      );
+
+    case "paypal":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#001C64" />
+          <path d="M11.5 23.5H9.2L11.3 9.5H16.8C19.6 9.5 21.2 10.9 20.8 13.5C20.3 16.4 18.2 17.9 15.3 17.9H13.4L12.5 23.5H11.5Z" fill="#0070E0" />
+          <path d="M14.2 24.5H12.2L14 12.5H18.9C21.3 12.5 22.8 13.7 22.4 16C22 18.6 20 20 17.4 20H15.8L15.1 24.5H14.2Z" fill="#00CF92" opacity="0.9" />
+        </svg>
+      );
   }
+}
+
+const TECH_NAME_TO_ICON_KEY: Record<string, TechIconKey> = {
+  typescript: "typescript",
+  javascript: "javascript",
+  react: "react",
+  "react native": "reactnative",
+  "next.js": "nextjs",
+  "tailwind css": "tailwind",
+  "framer motion": "framer",
+  html: "html5",
+  html5: "html5",
+  css: "css3",
+  css3: "css3",
+  flutter: "flutter",
+  dart: "dart",
+  expo: "expo",
+  esp32: "esp32",
+  "arduino ide": "arduino",
+  "node.js": "nodejs",
+  "express.js": "express",
+  python: "python",
+  php: "php",
+  java: "java",
+  "c#": "csharp",
+  postgresql: "postgresql",
+  mysql: "mysql",
+  supabase: "supabase",
+  firebase: "firebase",
+  mongodb: "mongodb",
+  "gemini ai": "gemini",
+  "google gemini ai": "gemini",
+  paddleocr: "paddleocr",
+  unity: "unity",
+  git: "git",
+  github: "github",
+  "vs code": "vscode",
+  "machine learning": "ml",
+  "iot sensors": "iotsensors",
+  "google oauth": "googleoauth",
+  paypal: "paypal",
+};
+
+export function getTechIconKey(techName: string): TechIconKey | null {
+  return TECH_NAME_TO_ICON_KEY[techName.trim().toLowerCase()] ?? null;
 }
