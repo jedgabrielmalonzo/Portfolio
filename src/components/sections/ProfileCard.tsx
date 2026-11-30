@@ -258,7 +258,7 @@ export function ProfileCard({
               {name}
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-[#555250]">
-              A Software &amp; AI Developer building practical web, mobile, and
+              A Software Developer building practical web, mobile, and
               smart systems.
             </p>
           </div>
