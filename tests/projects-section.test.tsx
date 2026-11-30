@@ -8,22 +8,54 @@ import { mergeGithubStats } from "@/lib/portfolio";
 import { buildFallbackGithubPayload } from "@/lib/portfolio";
 
 describe("ProfileCard", () => {
-  it("renders Jed's portrait, bio, location, and verified social links without availability badge", () => {
+  it("renders unboxed lanyard badge with headshot, jm. panel, tagline, barcode, and 3 single-row links", () => {
     render(<ProfileCard />);
     expect(screen.getByText("Jed Gabriel Malonzo")).toBeInTheDocument();
-    expect(screen.getByText(/Antipolo City, Philippines/i)).toBeInTheDocument();
     expect(
-      screen.queryByText(/Available for OJT & Software Roles/i)
-    ).not.toBeInTheDocument();
+      screen.getByText(/A Software & AI Developer building practical web, mobile, and smart systems\./i)
+    ).toBeInTheDocument();
+    expect(screen.getByText("PERSONAL ID")).toBeInTheDocument();
+    expect(screen.getByText("001 / JM")).toBeInTheDocument();
+    expect(screen.getByText("jm.")).toBeInTheDocument();
+    expect(screen.getByText("NICE TO MEET YOU")).toBeInTheDocument();
+    expect(screen.getByText("ALL ACCESS")).toBeInTheDocument();
+    expect(
+      screen.getByText("Click and drag the badge to swing it.")
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("badge-barcode")).toBeInTheDocument();
+    const barcode = screen.getByTestId("badge-barcode");
+    const vbWidth = Number((barcode.getAttribute("viewBox") || "").split(" ")[2]);
+    const rects = Array.from(barcode.querySelectorAll("rect"));
+    const maxRight = Math.max(
+      ...rects.map((r) => Number(r.getAttribute("x")) + Number(r.getAttribute("width")))
+    );
+    expect(maxRight).toBeLessThanOrEqual(vbWidth);
+
+    expect(screen.getByTestId("lanyard-strap")).toBeInTheDocument();
+    const strapPath = screen
+      .getByTestId("lanyard-strap")
+      .querySelector("path");
+    expect(strapPath?.getAttribute("d")).toMatch(/^M 170 0\b/);
+
+    const stage = screen.getByTestId("lanyard-stage");
+    expect(stage.className).toContain("overflow-visible");
+    const aside = stage.closest("aside");
+    expect(aside?.className).toContain("lg:top-0");
+    expect(aside?.className).toContain("lg:-mt-32");
+
+    const linkedinLink = screen.getByRole("link", { name: /LinkedIn/i });
+    const linkedinIcon = linkedinLink.querySelector("svg");
+    expect(linkedinIcon).not.toBeNull();
+    expect(linkedinIcon?.getAttribute("class")).toContain("shrink-0");
 
     const img = screen.getByRole("img", { name: /Jed Gabriel Malonzo/i });
-    expect(img.getAttribute("src")).toMatch(/profile\.jpg/);
+    expect(img.getAttribute("src")).toBe("/images/profile.jpg");
 
     expect(screen.getByRole("link", { name: /GitHub/i })).toHaveAttribute(
       "href",
       "https://github.com/jedgabrielmalonzo"
     );
-    expect(screen.getByRole("link", { name: /LinkedIn/i })).toHaveAttribute(
+    expect(linkedinLink).toHaveAttribute(
       "href",
       "https://www.linkedin.com/in/jed-gabriel-malonzo-3990a3359/"
     );
@@ -32,16 +64,44 @@ describe("ProfileCard", () => {
       "/cv"
     );
   });
+
+  it("ignores hover movement and moves freely only on left-click drag", () => {
+    render(<ProfileCard />);
+    const card = screen.getByTestId("lanyard-card");
+
+    // Hovering / moving cursor over the card without left click must NOT move it
+    fireEvent.pointerEnter(card, { clientX: 150, clientY: 220 });
+    fireEvent.pointerMove(card, { clientX: 250, clientY: 260 });
+    expect(card.style.transform).toBe("");
+
+    // Right click drag must NOT move it
+    fireEvent.pointerDown(card, { button: 2, clientX: 150, clientY: 220 });
+    fireEvent.pointerMove(window, { clientX: 280, clientY: 290 });
+    expect(card.style.transform).toBe("");
+
+    // Left click drag moves card freely in 2D
+    fireEvent.pointerDown(card, { button: 0, clientX: 150, clientY: 220 });
+    fireEvent.pointerMove(window, { clientX: 310, clientY: 295 });
+    expect(card.style.transform).toMatch(/translate3d\(160\.00px,\s*75\.00px,\s*0\)/);
+    fireEvent.pointerUp(window);
+  });
+
+  it("supports editable name and accentColor props", () => {
+    render(<ProfileCard name="Jed Malonzo" accentColor="#00509d" />);
+    expect(screen.getByText("Jed Malonzo")).toBeInTheDocument();
+    const panel = screen.getByTestId("badge-accent-panel");
+    expect(panel).toHaveStyle({ backgroundColor: "rgb(0, 80, 157)" });
+  });
 });
 
 describe("HeroSection", () => {
   it("renders stacked Sawad headline, live repo metric, and orange/lime bento cards", () => {
     render(<HeroSection publicReposCount={29} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /SOFTWARE &/i
+      /SOFTWARE/i
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /IOT DEVELOPER/i
+      /DEVELOPER/i
     );
     expect(screen.getByText("+29")).toBeInTheDocument();
     expect(screen.getByText(/FULL-STACK WEB & MOBILE/i)).toBeInTheDocument();

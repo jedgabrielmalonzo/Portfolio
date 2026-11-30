@@ -10,9 +10,6 @@ export function Footer() {
         </p>
 
         <div className="flex flex-wrap items-center gap-5">
-          <span className="hidden font-mono text-[11px] text-[#6a6b6e] md:inline">
-            Shift+C: Toggle Crosshair
-          </span>
           <a
             href={PROFILE.githubUrl}
             target="_blank"
@@ -29,7 +26,7 @@ export function Footer() {
           >
             LinkedIn
           </a>
-          <Link href="/cv" className="transition-colors hover:text-[#f46c38]">
+          <Link href="/cv" className="transition-colors hover:text-[#4A90E2]">
             Printable CV
           </Link>
         </div>

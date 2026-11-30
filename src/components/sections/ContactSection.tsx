@@ -111,7 +111,7 @@ export function ContactSection() {
               placeholder="Your Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#f46c38] focus:outline-none"
+              className="mt-2 w-full rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#4A90E2] focus:outline-none"
             />
           </div>
 
@@ -130,7 +130,7 @@ export function ContactSection() {
               placeholder="you@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#f46c38] focus:outline-none"
+              className="mt-2 w-full rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#4A90E2] focus:outline-none"
             />
           </div>
         </div>
@@ -150,7 +150,7 @@ export function ContactSection() {
             placeholder="Tell me about the role, project, or collaboration..."
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#f46c38] focus:outline-none"
+            className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#4A90E2] focus:outline-none"
           />
         </div>
 
@@ -166,7 +166,7 @@ export function ContactSection() {
         {statusMessage && (
           <p
             role="status"
-            className="rounded-xl border border-[#c5ff41]/40 bg-[#c5ff41]/10 px-4 py-2.5 text-sm text-[#c5ff41]"
+            className="rounded-xl border border-[#4A90E2]/40 bg-[#4A90E2]/10 px-4 py-2.5 text-sm text-[#4A90E2]"
           >
             {statusMessage}
           </p>
@@ -175,8 +175,7 @@ export function ContactSection() {
         <button
           type="submit"
           disabled={submitting}
-          data-cursor="interactive"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f46c38] px-6 py-3.5 text-sm font-bold text-[#151312] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#00509d] px-6 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>

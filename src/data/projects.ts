@@ -19,7 +19,7 @@ export const PROJECTS: ProjectItem[] = [
     repoFullName: "jedgabrielmalonzo/furfeel-capstone",
     githubUrl: "https://github.com/jedgabrielmalonzo/furfeel-capstone",
     fallbackStars: 0,
-    accentColor: "#f46c38",
+    accentColor: "#00509d",
     featured: true,
   },
   {
@@ -40,7 +40,7 @@ export const PROJECTS: ProjectItem[] = [
     repoFullName: "jedgabrielmalonzo/ResuMate-AI-Resume-Builder",
     githubUrl: "https://github.com/jedgabrielmalonzo/ResuMate-AI-Resume-Builder",
     fallbackStars: 1,
-    accentColor: "#c5ff41",
+    accentColor: "#4A90E2",
     featured: true,
   },
   {
@@ -60,7 +60,7 @@ export const PROJECTS: ProjectItem[] = [
     repoFullName: "jedgabrielmalonzo/saferide-iot-app",
     githubUrl: "https://github.com/jedgabrielmalonzo/saferide-iot-app",
     fallbackStars: 1,
-    accentColor: "#f46c38",
+    accentColor: "#00509d",
     featured: true,
   },
   {
@@ -80,7 +80,7 @@ export const PROJECTS: ProjectItem[] = [
     repoFullName: "KingAB004/Hydro-Gate-Iot",
     githubUrl: "https://github.com/KingAB004/Hydro-Gate-Iot",
     fallbackStars: 2,
-    accentColor: "#c5ff41",
+    accentColor: "#4A90E2",
     featured: true,
   },
   {
@@ -101,7 +101,7 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl:
       "https://github.com/jedgabrielmalonzo/JayJef-Auto-Parts-and-Supplies-Inventory-Management-System",
     fallbackStars: 0,
-    accentColor: "#f46c38",
+    accentColor: "#00509d",
     featured: true,
   },
   {
@@ -121,7 +121,7 @@ export const PROJECTS: ProjectItem[] = [
     repoFullName: "jedgabrielmalonzo/PeakPh_Commerce-Secure",
     githubUrl: "https://github.com/jedgabrielmalonzo/PeakPh_Commerce-Secure",
     fallbackStars: 0,
-    accentColor: "#c5ff41",
+    accentColor: "#4A90E2",
     featured: false,
   },
   {
@@ -141,7 +141,7 @@ export const PROJECTS: ProjectItem[] = [
     repoFullName: "jedgabrielmalonzo/AuroraBoxTickets-Ticketing-System",
     githubUrl: "https://github.com/jedgabrielmalonzo/AuroraBoxTickets-Ticketing-System",
     fallbackStars: 0,
-    accentColor: "#f46c38",
+    accentColor: "#00509d",
     featured: true,
   },
   {
@@ -161,7 +161,7 @@ export const PROJECTS: ProjectItem[] = [
     repoFullName: "jedgabrielmalonzo/Classroom-Confidential-Unity-Game",
     githubUrl: "https://github.com/jedgabrielmalonzo/Classroom-Confidential-Unity-Game",
     fallbackStars: 0,
-    accentColor: "#c5ff41",
+    accentColor: "#4A90E2",
     featured: false,
   },
 ];

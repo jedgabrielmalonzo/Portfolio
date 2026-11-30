@@ -86,8 +86,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div>
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#998f8f]">
                   <span
-                    className="rounded-full px-2.5 py-0.5 font-semibold text-[#151312]"
-                    style={{ backgroundColor: project.accentColor }}
+                    className="rounded-full px-2.5 py-0.5 font-semibold"
+                    style={{
+                      backgroundColor: project.accentColor,
+                      color: project.accentColor === "#00509d" ? "#ffffff" : "#151312",
+                    }}
                   >
                     {project.category}
                   </span>
@@ -99,7 +102,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 >
                   {project.title}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[#f46c38]">
+                <p className="mt-1 text-sm font-medium text-[#4A90E2]">
                   {project.subtitle}
                 </p>
               </div>
@@ -109,8 +112,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                data-cursor="interactive"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#998f8f] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f46c38]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#998f8f] transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A90E2]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -134,7 +136,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <ul className="mt-3 space-y-2 text-sm text-[#d6d0d0]">
                 {project.highlights.map((bullet) => (
                   <li key={bullet} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f46c38]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4A90E2]" />
                     <span>{bullet}</span>
                   </li>
                 ))}
@@ -165,8 +167,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                data-cursor="interactive"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#f46c38] px-4 py-2.5 text-sm font-semibold text-[#151312] transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#00509d] px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
               >
                 <Github className="h-4 w-4" />
                 View Repository on GitHub

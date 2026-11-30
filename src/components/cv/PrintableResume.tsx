@@ -15,18 +15,16 @@ export function PrintableResume() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <Link
           href="/"
-          data-cursor="interactive"
-          className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#1c1a19] px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[#f46c38]"
+          className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#1c1a19] px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[#4A90E2]"
         >
-          <ArrowLeft className="h-4 w-4 text-[#f46c38]" />
+          <ArrowLeft className="h-4 w-4 text-[#4A90E2]" />
           Back to Portfolio
         </Link>
 
         <button
           type="button"
           onClick={() => window.print()}
-          data-cursor="interactive"
-          className="inline-flex items-center gap-2 rounded-xl bg-[#f46c38] px-4 py-2 text-sm font-bold text-[#151312] transition-opacity hover:opacity-90"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#00509d] px-4 py-2 text-sm font-bold text-white transition-opacity hover:opacity-90"
         >
           <Printer className="h-4 w-4" />
           Print / Save PDF
@@ -41,7 +39,7 @@ export function PrintableResume() {
             <h1 className="font-display text-3xl font-bold uppercase tracking-tight text-[#151312]">
               {PROFILE.name}
             </h1>
-            <p className="mt-1 text-sm font-bold uppercase tracking-wide text-[#f46c38]">
+            <p className="mt-1 text-sm font-bold uppercase tracking-wide text-[#00509d]">
               {PROFILE.degree}
             </p>
             <p className="text-sm font-medium text-neutral-700">
@@ -82,7 +80,7 @@ export function PrintableResume() {
               src={PROFILE.portraitSrc}
               alt={PROFILE.name}
               fill
-              sizes="96px"
+              unoptimized
               className="object-cover object-top"
             />
           </div>

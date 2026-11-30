@@ -76,17 +76,16 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(tab)}
-                data-cursor="interactive"
                 className={cn(
                   "relative rounded-xl px-3 py-1.5 text-xs font-medium transition-colors",
-                  active ? "text-[#151312]" : "text-[#998f8f] hover:text-white"
+                  active ? "text-white font-semibold" : "text-[#998f8f] hover:text-white"
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId="project-filter-pill"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    className="absolute inset-0 rounded-xl bg-[#f46c38]"
+                    className="absolute inset-0 rounded-xl bg-[#00509d]"
                   />
                 )}
                 <span className="relative z-10">{tab}</span>
@@ -111,12 +110,14 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.35, delay: idx * 0.04 }}
-              data-cursor="interactive"
-              className="group flex w-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 text-left transition-colors hover:border-[#f46c38]/40 hover:bg-[#23201e] sm:gap-6 sm:p-5"
+              className="group flex w-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 text-left transition-colors hover:border-[#4A90E2]/45 hover:bg-[#23201e] sm:gap-6 sm:p-5"
             >
               {/* Left Thumbnail Badge */}
               <div
-                className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl text-[#151312] sm:h-20 sm:w-20"
+                className={cn(
+                  "flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl sm:h-20 sm:w-20",
+                  project.accentColor === "#00509d" ? "text-white" : "text-[#151312]"
+                )}
                 style={{ backgroundColor: project.accentColor }}
               >
                 <Icon className="h-6 w-6 stroke-[1.9]" />
@@ -134,7 +135,7 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
                   {project.subtitle}
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 font-mono text-[11px] text-[#f46c38]">
+                  <span className="mr-1 font-mono text-[11px] text-[#4A90E2]">
                     {project.role}
                   </span>
                   {project.technologies.slice(0, 3).map((tech) => (
@@ -154,7 +155,7 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
               </div>
 
               {/* Right Diagonal Arrow */}
-              <ArrowUpRight className="h-5 w-5 shrink-0 text-[#f46c38] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              <ArrowUpRight className="h-5 w-5 shrink-0 text-[#4A90E2] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </motion.button>
           );
         })}

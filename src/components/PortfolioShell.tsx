@@ -3,7 +3,6 @@
 import { MotionConfig } from "framer-motion";
 import { FloatingNav } from "@/components/layout/FloatingNav";
 import { Footer } from "@/components/layout/Footer";
-import { CrosshairCursor } from "@/components/motion/CrosshairCursor";
 import { Preloader } from "@/components/motion/Preloader";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
@@ -25,7 +24,6 @@ export function PortfolioShell({
   return (
     <MotionConfig reducedMotion="user">
       <Preloader />
-      <CrosshairCursor />
       <FloatingNav activeRoute="/" />
 
       <main className="mx-auto max-w-6xl px-4 pt-28 pb-12 sm:px-6 lg:pt-32">

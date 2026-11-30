@@ -34,7 +34,7 @@ export function ExperienceSection() {
                 <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
                   {item.role}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[#f46c38]">
+                <p className="mt-1 text-sm font-medium text-[#4A90E2]">
                   {item.organization}
                 </p>
                 <p className="text-xs text-[#998f8f]">{item.context}</p>
@@ -47,7 +47,7 @@ export function ExperienceSection() {
             <ul className="mt-4 space-y-1.5 text-sm leading-relaxed text-[#c9c2c2]">
               {item.highlights.map((bullet) => (
                 <li key={bullet} className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#c5ff41]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4A90E2]" />
                   <span>{bullet}</span>
                 </li>
               ))}
@@ -80,7 +80,6 @@ export function ExperienceSection() {
               role="tab"
               aria-selected={tab === "certifications"}
               onClick={() => setTab("certifications")}
-              data-cursor="interactive"
               className={cn(
                 "relative inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors",
                 tab === "certifications"
@@ -92,7 +91,7 @@ export function ExperienceSection() {
                 <motion.span
                   layoutId="cred-tab-pill"
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  className="absolute inset-0 rounded-xl bg-[#c5ff41]"
+                  className="absolute inset-0 rounded-xl bg-[#4A90E2]"
                 />
               )}
               <Award className="relative z-10 h-3.5 w-3.5" />
@@ -106,7 +105,6 @@ export function ExperienceSection() {
               role="tab"
               aria-selected={tab === "seminars"}
               onClick={() => setTab("seminars")}
-              data-cursor="interactive"
               className={cn(
                 "relative inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors",
                 tab === "seminars"
@@ -118,7 +116,7 @@ export function ExperienceSection() {
                 <motion.span
                   layoutId="cred-tab-pill"
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  className="absolute inset-0 rounded-xl bg-[#c5ff41]"
+                  className="absolute inset-0 rounded-xl bg-[#4A90E2]"
                 />
               )}
               <GraduationCap className="relative z-10 h-3.5 w-3.5" />
@@ -133,9 +131,9 @@ export function ExperienceSection() {
               <div
                 key={cert.id}
                 data-testid="cert-card"
-                className="rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 transition-colors hover:border-[#c5ff41]/40"
+                className="rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 transition-colors hover:border-[#4A90E2]/45"
               >
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#f46c38]">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4A90E2]">
                   {cert.issuer}
                 </p>
                 <h4 className="mt-1.5 text-sm font-semibold leading-snug text-white">
@@ -154,16 +152,16 @@ export function ExperienceSection() {
               <div
                 key={seminar.id}
                 data-testid="seminar-card"
-                className="rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 transition-colors hover:border-[#c5ff41]/40"
+                className="rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 transition-colors hover:border-[#4A90E2]/45"
               >
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#c5ff41]">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4A90E2]">
                   {seminar.organizer}
                 </p>
                 <h4 className="mt-1.5 text-sm font-semibold leading-snug text-white">
                   {seminar.title}
                 </h4>
                 <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#998f8f]">
-                  <Calendar className="h-3 w-3 text-[#f46c38]" />
+                  <Calendar className="h-3 w-3 text-[#4A90E2]" />
                   {seminar.date} · {seminar.location}
                 </p>
               </div>

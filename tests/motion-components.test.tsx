@@ -1,8 +1,12 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import fs from "node:fs";
+import path from "node:path";
+import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Preloader } from "@/components/motion/Preloader";
 import { FloatingNav } from "@/components/layout/FloatingNav";
-import { CrosshairCursor } from "@/components/motion/CrosshairCursor";
+import { PortfolioShell } from "@/components/PortfolioShell";
+import { PROJECTS } from "@/data/projects";
+import { buildFallbackGithubPayload, mergeGithubStats } from "@/lib/portfolio";
 
 function mockMatchMedia(opts: { reducedMotion?: boolean; finePointer?: boolean }) {
   window.matchMedia = vi.fn().mockImplementation((query: string) => {
@@ -76,56 +80,20 @@ describe("FloatingNav", () => {
   });
 });
 
-describe("CrosshairCursor", () => {
-  it("does not render when prefers-reduced-motion is active", () => {
-    mockMatchMedia({ reducedMotion: true, finePointer: true });
-    render(<CrosshairCursor />);
-    expect(screen.queryByTestId("crosshair-cursor")).not.toBeInTheDocument();
-  });
+describe("Default browser cursor restoration", () => {
+  it("renders PortfolioShell without custom cursor overlay or cursor:none overrides", () => {
+    const enriched = mergeGithubStats(PROJECTS, buildFallbackGithubPayload(27));
+    render(<PortfolioShell publicReposCount={27} projects={enriched} />);
 
-  it("does not render on coarse/touch pointers", () => {
-    mockMatchMedia({ reducedMotion: false, finePointer: false });
-    render(<CrosshairCursor />);
-    expect(screen.queryByTestId("crosshair-cursor")).not.toBeInTheDocument();
-  });
-
-  it("renders curved pointer arrow cursor without hairlines/coords, hides default cursor, and toggles on Shift+C", () => {
-    mockMatchMedia({ reducedMotion: false, finePointer: true });
-    render(<CrosshairCursor />);
-    expect(screen.getByTestId("crosshair-cursor")).toBeInTheDocument();
-    expect(screen.getByTestId("custom-pointer-svg")).toBeInTheDocument();
-    expect(screen.queryByText(/X:0000/)).not.toBeInTheDocument();
-    expect(document.documentElement.getAttribute("data-custom-crosshair")).toBe(
-      "active"
-    );
-
-    fireEvent.keyDown(window, { key: "C", shiftKey: true });
     expect(screen.queryByTestId("crosshair-cursor")).not.toBeInTheDocument();
     expect(document.documentElement.getAttribute("data-custom-crosshair")).toBeNull();
+    expect(screen.queryByText(/Shift\+C/i)).not.toBeInTheDocument();
 
-    fireEvent.keyDown(window, { key: "C", shiftKey: true });
-    expect(screen.getByTestId("crosshair-cursor")).toBeInTheDocument();
-    expect(document.documentElement.getAttribute("data-custom-crosshair")).toBe(
-      "active"
+    const css = fs.readFileSync(
+      path.resolve(process.cwd(), "src/app/globals.css"),
+      "utf8"
     );
-  });
-
-  it("ignores Shift+C when typing inside an input/textarea or when Ctrl/Meta is held", () => {
-    mockMatchMedia({ reducedMotion: false, finePointer: true });
-    render(
-      <div>
-        <CrosshairCursor />
-        <input aria-label="Contact Name" />
-      </div>
-    );
-    expect(screen.getByTestId("crosshair-cursor")).toBeInTheDocument();
-
-    const input = screen.getByLabelText("Contact Name");
-    fireEvent.keyDown(input, { key: "C", shiftKey: true });
-    expect(screen.getByTestId("crosshair-cursor")).toBeInTheDocument();
-
-    fireEvent.keyDown(window, { key: "C", shiftKey: true, ctrlKey: true });
-    expect(screen.getByTestId("crosshair-cursor")).toBeInTheDocument();
+    expect(css).not.toMatch(/cursor:\s*none/i);
   });
 });
 
@@ -184,7 +152,7 @@ describe("FloatingNav active section tracking", () => {
       });
 
       const expIconBox = screen.getByRole("link", { name: "Experience" }).firstElementChild;
-      expect(expIconBox?.className).toContain("text-[#f46c38]");
+      expect(expIconBox?.className).toContain("text-[#4A90E2]");
 
       // Scroll back up: only #experience exits while #projects remains intersecting
       act(() => {
@@ -201,7 +169,7 @@ describe("FloatingNav active section tracking", () => {
       });
 
       const projectsIconBox = screen.getByRole("link", { name: "Projects" }).firstElementChild;
-      expect(projectsIconBox?.className).toContain("text-[#f46c38]");
+      expect(projectsIconBox?.className).toContain("text-[#4A90E2]");
     } finally {
       projectsEl.remove();
       expEl.remove();

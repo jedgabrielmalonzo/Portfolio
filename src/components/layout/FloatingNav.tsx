@@ -102,22 +102,21 @@ function DockNavItem({
         onMouseLeave={() => setHovered(false)}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
-        data-cursor="interactive"
-        className="relative flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f46c38]"
+        className="relative flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A90E2]"
       >
         <motion.div
           style={canMagnify ? { width: size, height: size } : { width: 38, height: 38 }}
           className={cn(
             "relative flex items-center justify-center rounded-full border transition-colors duration-200",
             isActive
-              ? "border-[#f46c38]/50 bg-[#2a2320] text-[#f46c38]"
+              ? "border-[#4A90E2]/60 bg-[#00509d]/35 text-[#4A90E2]"
               : "border-white/10 bg-[#1a1817]/90 text-[#c9c2c2] hover:border-white/25 hover:text-white"
           )}
         >
           {isActive && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-full bg-[#f46c38]/20 blur-md"
+              className="pointer-events-none absolute inset-0 rounded-full bg-[#4A90E2]/25 blur-md"
             />
           )}
           <Icon className="relative z-10 h-4 w-4 shrink-0" strokeWidth={1.9} />

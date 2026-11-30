@@ -76,7 +76,7 @@ export function Preloader() {
           aria-hidden="true"
         >
           <div className="flex items-center gap-3 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#f46c38]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#4A90E2]" />
             <span>{GREETINGS[index]}</span>
           </div>
 

@@ -44,4 +44,15 @@ if (typeof window !== "undefined") {
     }
     window.ResizeObserver = MockResizeObserver;
   }
+
+  if (!window.PointerEvent) {
+    class PolyfillPointerEvent extends window.MouseEvent {
+      pointerId: number;
+      constructor(type: string, params: PointerEventInit = {}) {
+        super(type, params);
+        this.pointerId = params.pointerId ?? 1;
+      }
+    }
+    window.PointerEvent = PolyfillPointerEvent as unknown as typeof PointerEvent;
+  }
 }

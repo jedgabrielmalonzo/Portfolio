@@ -11,8 +11,8 @@
   --color-ink: #ffffff;
   --color-muted: #998f8f;
   --color-subtle: #6a6b6e;
-  --color-accent-orange: #f46c38;
-  --color-accent-lime: #c5ff41;
+  --color-accent-primary: #00509d;
+  --color-accent-secondary: #4A90E2;
   --color-card-light: #ffffff;
   --color-tile-warm: #faf7f3;
 }
@@ -33,14 +33,9 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  html[data-custom-crosshair="active"],
-  html[data-custom-crosshair="active"] * {
-    cursor: none !important;
-  }
-
   ::selection {
-    background-color: #f46c38;
-    color: #151312;
+    background-color: #00509d;
+    color: #ffffff;
   }
 }
 
