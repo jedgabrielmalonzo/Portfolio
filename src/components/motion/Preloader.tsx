@@ -75,8 +75,7 @@ export function Preloader() {
           className="fixed inset-0 z-[100] flex items-center justify-center bg-[#151312] pointer-events-none select-none"
           aria-hidden="true"
         >
-          <div className="flex items-center gap-3 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#4A90E2]" />
+          <div className="flex items-center font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
             <span>{GREETINGS[index]}</span>
           </div>
 

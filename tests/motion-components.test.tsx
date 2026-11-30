@@ -52,10 +52,12 @@ describe("Preloader", () => {
     expect(screen.queryByTestId("preloader-overlay")).not.toBeInTheDocument();
   });
 
-  it("cycles greetings starting with Hello and records session completion", () => {
+  it("cycles greetings starting with Hello without a dot indicator and records session completion", () => {
     render(<Preloader />);
-    expect(screen.getByTestId("preloader-overlay")).toBeInTheDocument();
+    const overlay = screen.getByTestId("preloader-overlay");
+    expect(overlay).toBeInTheDocument();
     expect(screen.getByText("Hello")).toBeInTheDocument();
+    expect(overlay.querySelector("span.rounded-full")).toBeNull();
 
     act(() => {
       vi.advanceTimersByTime(250);
