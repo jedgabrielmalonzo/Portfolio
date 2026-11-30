@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ProfileCard } from "@/components/sections/ProfileCard";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { getTechIconKey } from "@/components/icons/TechIcons";
 import { PROJECTS } from "@/data/projects";
 import { mergeGithubStats } from "@/lib/portfolio";
 import { buildFallbackGithubPayload } from "@/lib/portfolio";
@@ -192,9 +193,32 @@ describe("ProjectsSection and ProjectModal", () => {
     const dialog = screen.getByRole("dialog");
     expect(dialog).toBeInTheDocument();
     expect(dialog).toHaveTextContent("Main Developer & Academic Team Leader");
+    expect(within(dialog).queryByText("IoT & Mobile")).not.toBeInTheDocument();
+    expect(within(dialog).getByAltText("FurFeel logo")).toHaveAttribute(
+      "src",
+      "/images/projects/furfeel.png"
+    );
     expect(
-      screen.getByRole("link", { name: /View Repository on GitHub/i })
-    ).toHaveAttribute("href", "https://github.com/jedgabrielmalonzo/furfeel-capstone");
+      within(dialog).queryByText("jedgabrielmalonzo/furfeel-capstone")
+    ).not.toBeInTheDocument();
+    for (const tech of [
+      "ESP32",
+      "Flutter",
+      "React",
+      "Supabase",
+      "Machine Learning",
+      "IoT Sensors",
+    ]) {
+      const techLabel = within(dialog).getByText(tech);
+      expect(techLabel.parentElement?.querySelector("svg")).not.toBeNull();
+    }
+    const roleLabel = within(dialog).getByText("Main Developer & Academic Team Leader");
+    expect(roleLabel.parentElement?.className).not.toContain("border");
+    expect(roleLabel.parentElement?.className).not.toContain("rounded-xl");
+    expect(roleLabel.parentElement?.className).not.toContain("bg-[#151312]");
+    const repoLink = screen.getByRole("link", { name: /View Repository on GitHub/i });
+    expect(repoLink).toHaveAttribute("href", "https://github.com/jedgabrielmalonzo/furfeel-capstone");
+    expect(repoLink.parentElement?.className).toContain("justify-start");
 
     await waitFor(() => {
       expect(dialog.contains(document.activeElement)).toBe(true);
@@ -207,5 +231,13 @@ describe("ProjectsSection and ProjectModal", () => {
     });
     expect(document.body.style.overflow).toBe("");
     expect(document.activeElement).toBe(trigger);
+  });
+
+  it("maps every project technology across all 8 projects to a tech icon", () => {
+    for (const project of PROJECTS) {
+      for (const tech of project.technologies) {
+        expect(getTechIconKey(tech), `Missing tech icon for "${tech}"`).not.toBeNull();
+      }
+    }
   });
 });
