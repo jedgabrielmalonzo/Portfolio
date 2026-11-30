@@ -95,7 +95,7 @@ describe("ProfileCard", () => {
 });
 
 describe("HeroSection", () => {
-  it("renders stacked Sawad headline, live repo metric, and orange/lime bento cards", () => {
+  it("renders stacked Sawad headline, live repo metric, and clean bento cards without background SVGs", () => {
     render(<HeroSection publicReposCount={29} />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       /SOFTWARE/i
@@ -104,8 +104,17 @@ describe("HeroSection", () => {
       /DEVELOPER/i
     );
     expect(screen.getByText("+29")).toBeInTheDocument();
-    expect(screen.getByText(/FULL-STACK WEB & MOBILE/i)).toBeInTheDocument();
-    expect(screen.getByText(/IOT, AI & CLOUD SYSTEMS/i)).toBeInTheDocument();
+
+    const webCard = screen
+      .getByText(/FULL-STACK WEB & MOBILE/i)
+      .closest("a");
+    const iotCard = screen
+      .getByText(/IOT, AI & CLOUD SYSTEMS/i)
+      .closest("a");
+    expect(webCard).not.toBeNull();
+    expect(iotCard).not.toBeNull();
+    expect(webCard?.querySelectorAll("svg.pointer-events-none")).toHaveLength(0);
+    expect(iotCard?.querySelectorAll("svg.pointer-events-none")).toHaveLength(0);
   });
 });
 

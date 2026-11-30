@@ -1,8 +1,10 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Cpu, Layers } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { scrollToSection } from "@/lib/smooth-scroll";
 
 interface HeroSectionProps {
   publicReposCount: number;
@@ -15,12 +17,20 @@ export function HeroSection({ publicReposCount }: HeroSectionProps) {
     { value: `+${publicReposCount}`, label: "PUBLIC GITHUB\nREPOSITORIES" },
   ];
 
+  function handleAnchorClick(event: MouseEvent<HTMLAnchorElement>, sectionId: string) {
+    event.preventDefault();
+    if (window.location.hash !== `#${sectionId}`) {
+      window.history.replaceState(null, "", `#${sectionId}`);
+    }
+    scrollToSection(sectionId);
+  }
+
   return (
     <section id="home" className="scroll-mt-28">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.55, ease: "easeInOut" }}
       >
         <h1 className="font-display text-5xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl xl:text-[72px]">
           <span className="block text-white">SOFTWARE</span>
@@ -49,27 +59,11 @@ export function HeroSection({ publicReposCount }: HeroSectionProps) {
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <motion.a
             href="#projects"
+            onClick={(e) => handleAnchorClick(e, "projects")}
             whileHover={{ y: -4 }}
             transition={{ type: "spring", stiffness: 360, damping: 24 }}
             className="group relative overflow-hidden rounded-2xl bg-[#00509d] p-6 text-white"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 240 120"
-              className="pointer-events-none absolute -right-8 -bottom-6 h-36 w-52 opacity-20"
-              fill="none"
-            >
-              <path
-                d="M10 100C55 30 120 90 220 20"
-                stroke="#FFFFFF"
-                strokeWidth="3"
-              />
-              <path
-                d="M10 118C65 48 130 108 230 38"
-                stroke="#FFFFFF"
-                strokeWidth="2"
-              />
-            </svg>
             <div className="flex items-start justify-between">
               <Layers className="h-7 w-7 stroke-[1.75]" />
               <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/25 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -86,20 +80,11 @@ export function HeroSection({ publicReposCount }: HeroSectionProps) {
 
           <motion.a
             href="#stack"
+            onClick={(e) => handleAnchorClick(e, "stack")}
             whileHover={{ y: -4 }}
             transition={{ type: "spring", stiffness: 360, damping: 24 }}
             className="group relative overflow-hidden rounded-2xl bg-[#4A90E2] p-6 text-[#151312]"
           >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 220 120"
-              className="pointer-events-none absolute -right-4 -bottom-4 h-36 w-48 opacity-20"
-              fill="none"
-            >
-              <rect x="20" y="20" width="56" height="56" rx="10" stroke="#151312" strokeWidth="2.5" />
-              <rect x="92" y="42" width="56" height="56" rx="10" stroke="#151312" strokeWidth="2.5" />
-              <rect x="164" y="14" width="44" height="44" rx="8" stroke="#151312" strokeWidth="2.5" />
-            </svg>
             <div className="flex items-start justify-between">
               <Cpu className="h-7 w-7 stroke-[1.75]" />
               <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#151312]/25 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

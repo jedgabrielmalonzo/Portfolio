@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -21,6 +21,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { scrollToSection } from "@/lib/smooth-scroll";
 
 interface NavItemConfig {
   id: string;
@@ -62,6 +63,7 @@ interface DockNavItemProps {
   mouseX: MotionValue<number>;
   isActive: boolean;
   canMagnify: boolean;
+  activeRoute: "/" | "/cv";
   onSelect: (id: string) => void;
 }
 
@@ -70,6 +72,7 @@ function DockNavItem({
   mouseX,
   isActive,
   canMagnify,
+  activeRoute,
   onSelect,
 }: DockNavItemProps) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -91,13 +94,25 @@ function DockNavItem({
 
   const Icon = item.icon;
 
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    onSelect(item.id);
+    if (activeRoute === "/" && item.sectionId) {
+      const target = document.getElementById(item.sectionId);
+      if (target) {
+        event.preventDefault();
+        window.history.replaceState(null, "", item.href);
+        scrollToSection(item.sectionId);
+      }
+    }
+  }
+
   return (
     <div className="relative flex flex-col items-center">
       <Link
         ref={ref}
         href={item.href}
         aria-label={item.label}
-        onClick={() => onSelect(item.id)}
+        onClick={handleClick}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onFocus={() => setHovered(true)}
@@ -218,6 +233,7 @@ export function FloatingNav({
             mouseX={mouseX}
             isActive={activeId === item.id}
             canMagnify={canMagnify}
+            activeRoute={activeRoute}
             onSelect={setActiveId}
           />
         ))}

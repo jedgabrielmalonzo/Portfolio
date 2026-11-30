@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import { FloatingNav } from "@/components/layout/FloatingNav";
 import { Footer } from "@/components/layout/Footer";
@@ -10,6 +11,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { ProfileCard } from "@/components/sections/ProfileCard";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { TechStackSection } from "@/components/sections/TechStackSection";
+import { scrollToSection } from "@/lib/smooth-scroll";
 import type { EnrichedProject } from "@/types/portfolio";
 
 interface PortfolioShellProps {
@@ -21,6 +23,15 @@ export function PortfolioShell({
   publicReposCount,
   projects,
 }: PortfolioShellProps) {
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (!hash) return;
+    const timer = window.setTimeout(() => {
+      scrollToSection(hash);
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <Preloader />

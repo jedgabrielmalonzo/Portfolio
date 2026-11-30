@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import { Loader2, Send } from "lucide-react";
 import { contactSchema } from "@/lib/contact-schema";
 
@@ -71,10 +72,16 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="scroll-mt-28">
-      <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl">
-        <span className="block text-white">LET&apos;S WORK</span>
-        <span className="block text-[#6a6b6e]">TOGETHER</span>
-      </h2>
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: "some" }}
+        transition={{ duration: 0.55, ease: "easeInOut" }}
+      >
+        <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl">
+          <span className="block text-white">LET&apos;S WORK</span>
+          <span className="block text-[#6a6b6e]">TOGETHER</span>
+        </h2>
 
       <form
         onSubmit={handleSubmit}
@@ -190,6 +197,7 @@ export function ContactSection() {
           )}
         </button>
       </form>
+      </motion.div>
     </section>
   );
 }

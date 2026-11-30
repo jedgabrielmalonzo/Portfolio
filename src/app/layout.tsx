@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
+import { SoundEffectsProvider } from "@/components/audio/SoundEffectsProvider";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -46,6 +47,7 @@ export default function RootLayout({
       className={`${poppins.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-[#151312] font-sans text-white antialiased">
+        <SoundEffectsProvider />
         {children}
       </body>
     </html>

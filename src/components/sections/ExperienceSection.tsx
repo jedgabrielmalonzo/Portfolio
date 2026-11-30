@@ -4,10 +4,7 @@ import type { CSSProperties } from "react";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Award, Calendar, GraduationCap } from "lucide-react";
-import {
-  CertificationIssuerLogo,
-  LaurelBranch,
-} from "@/components/icons/CertificationIcons";
+import { CertificationIssuerLogo } from "@/components/icons/CertificationIcons";
 import { CERTIFICATIONS, EXPERIENCE, SEMINARS } from "@/data/credentials";
 import { cn } from "@/lib/utils";
 
@@ -28,22 +25,28 @@ export function ExperienceSection() {
 
   return (
     <section id="experience" className="scroll-mt-28">
-      <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl">
-        <span className="block text-white">EXPERIENCE</span>
-        <span className="block text-[#6a6b6e]">&amp; CREDENTIALS</span>
-      </h2>
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: "some" }}
+        transition={{ duration: 0.55, ease: "easeInOut" }}
+      >
+        <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl">
+          <span className="block text-white">EXPERIENCE</span>
+          <span className="block text-[#6a6b6e]">&amp; CREDENTIALS</span>
+        </h2>
 
-      {/* Experience & Leadership Timeline */}
-      <div className="mt-8 space-y-4">
-        {EXPERIENCE.map((item, idx) => (
-          <motion.article
-            key={item.id}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.35, delay: idx * 0.05 }}
-            className="rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-5 sm:p-6"
-          >
+        {/* Experience & Leadership Timeline */}
+        <div className="mt-8 space-y-4">
+          {EXPERIENCE.map((item, idx) => (
+            <motion.article
+              key={item.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: idx * 0.05, ease: "easeInOut" }}
+              className="rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-5 sm:p-6"
+            >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
@@ -110,9 +113,7 @@ export function ExperienceSection() {
                 />
               )}
               <Award className="relative z-10 h-3.5 w-3.5" />
-              <span className="relative z-10">
-                Certifications ({CERTIFICATIONS.length})
-              </span>
+              <span className="relative z-10">Certifications</span>
             </button>
 
             <button
@@ -135,7 +136,7 @@ export function ExperienceSection() {
                 />
               )}
               <GraduationCap className="relative z-10 h-3.5 w-3.5" />
-              <span className="relative z-10">Seminars ({SEMINARS.length})</span>
+              <span className="relative z-10">Seminars</span>
             </button>
           </div>
         </div>
@@ -183,13 +184,9 @@ export function ExperienceSection() {
                     {cert.issuer}
                   </p>
 
-                  <span className="relative mt-auto flex items-center gap-1.5 pt-4 text-neutral-400 transition-colors group-hover:text-[#00509d]">
-                    <LaurelBranch />
+                  <span className="relative mt-auto flex items-center justify-center pt-4 text-neutral-400 transition-colors group-hover:text-[#00509d]">
                     <span className="font-mono text-[9px] font-medium uppercase tracking-[0.16em]">
                       Verify
-                    </span>
-                    <span className="inline-flex -scale-x-100">
-                      <LaurelBranch />
                     </span>
                   </span>
                 </a>
@@ -202,6 +199,7 @@ export function ExperienceSection() {
               <div
                 key={seminar.id}
                 data-testid="seminar-card"
+                data-sound="hover"
                 className="rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 transition-colors hover:border-[#4A90E2]/45"
               >
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4A90E2]">
@@ -219,6 +217,7 @@ export function ExperienceSection() {
           </div>
         )}
       </div>
+      </motion.div>
     </section>
   );
 }

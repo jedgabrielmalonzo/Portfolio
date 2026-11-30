@@ -24,14 +24,19 @@ describe("ExperienceSection", () => {
       screen.getByText(/SAP Certified – SAP Generative AI Developer – ABAP Cloud/i)
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /Seminars \(4\)/i }));
+    const certTab = screen.getByRole("tab", { name: /^Certifications$/i });
+    const seminarTab = screen.getByRole("tab", { name: /^Seminars$/i });
+    expect(certTab).toHaveTextContent("Certifications");
+    expect(seminarTab).toHaveTextContent("Seminars");
+
+    fireEvent.click(seminarTab);
     expect(screen.getAllByTestId("seminar-card")).toHaveLength(4);
     expect(
       screen.getByText(/T\.I\.P\. TechX Summit 2026: Creating What's Next/i)
     ).toBeInTheDocument();
   });
 
-  it("renders tilted verify certification cards as external links", () => {
+  it("renders tilted verify certification cards as external links without flanking laurel icons", () => {
     render(<ExperienceSection />);
 
     const certCards = screen.getAllByTestId("cert-card");
@@ -39,7 +44,9 @@ describe("ExperienceSection", () => {
 
     const sapCard = certCards[0];
     expect(sapCard.tagName).toBe("A");
-    expect(within(sapCard).getByText(/Verify/i)).toBeInTheDocument();
+    const verifyLabel = within(sapCard).getByText(/Verify/i);
+    expect(verifyLabel).toBeInTheDocument();
+    expect(verifyLabel.parentElement?.querySelectorAll("svg")).toHaveLength(0);
     expect(sapCard.className).not.toContain("-m-1.5");
 
     // SAP cert links to Credly (external)

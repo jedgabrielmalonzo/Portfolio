@@ -56,6 +56,12 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
 
   return (
     <section id="projects" className="scroll-mt-28">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: "some" }}
+        transition={{ duration: 0.55, ease: "easeInOut" }}
+      >
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl">
           <span className="block text-white">RECENT</span>
@@ -108,8 +114,8 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
               onClick={() => setActiveProject(project)}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.35, delay: idx * 0.04 }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: idx * 0.04, ease: "easeInOut" }}
               className="group flex w-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 text-left transition-colors hover:border-[#4A90E2]/45 hover:bg-[#23201e] sm:gap-6 sm:p-5"
             >
               {/* Left Thumbnail Badge */}
@@ -165,6 +171,7 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
         project={activeProject}
         onClose={() => setActiveProject(null)}
       />
+      </motion.div>
     </section>
   );
 }
