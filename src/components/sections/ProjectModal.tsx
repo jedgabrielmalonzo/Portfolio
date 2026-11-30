@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, Github, X } from "lucide-react";
+import { getTechIconKey, TechIcon } from "@/components/icons/TechIcons";
 import type { EnrichedProject } from "@/types/portfolio";
 
 interface ProjectModalProps {
@@ -83,28 +85,32 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-[#1c1a19] p-6 text-white shadow-2xl focus:outline-none sm:p-8"
           >
             <div className="flex items-start justify-between gap-4">
-              <div>
-                <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#998f8f]">
-                  <span
-                    className="rounded-full px-2.5 py-0.5 font-semibold"
-                    style={{
-                      backgroundColor: project.accentColor,
-                      color: project.accentColor === "#00509d" ? "#ffffff" : "#151312",
-                    }}
+              <div className="flex items-start gap-4">
+                {project.logoSrc && (
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#151312] sm:h-16 sm:w-16">
+                    <Image
+                      src={project.logoSrc}
+                      alt={`${project.title} logo`}
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+                <div>
+                  <div className="font-mono text-xs text-[#998f8f]">
+                    <span>{project.year}</span>
+                  </div>
+                  <h3
+                    id="project-modal-title"
+                    className="mt-1 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
                   >
-                    {project.category}
-                  </span>
-                  <span>{project.year}</span>
+                    {project.title}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[#4A90E2]">
+                    {project.subtitle}
+                  </p>
                 </div>
-                <h3
-                  id="project-modal-title"
-                  className="mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
-                >
-                  {project.title}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-[#4A90E2]">
-                  {project.subtitle}
-                </p>
               </div>
 
               <button
@@ -118,12 +124,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </button>
             </div>
 
-            <div className="mt-5 rounded-xl border border-white/10 bg-[#151312]/80 px-4 py-3 text-sm">
+            <p className="mt-4 text-sm">
               <span className="font-mono text-xs uppercase tracking-wider text-[#998f8f]">
                 Role:{" "}
               </span>
               <span className="font-medium text-white">{project.role}</span>
-            </div>
+            </p>
 
             <p className="mt-5 text-sm leading-relaxed text-[#d6d0d0] sm:text-base">
               {project.summary}
@@ -148,21 +154,22 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 Technologies
               </h4>
               <div className="mt-2.5 flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-white"
-                  >
-                    {tech}
-                  </span>
-                ))}
+                {project.technologies.map((tech) => {
+                  const iconKey = getTechIconKey(tech);
+                  return (
+                    <span
+                      key={tech}
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 font-mono text-xs text-white"
+                    >
+                      {iconKey && <TechIcon icon={iconKey} className="h-4 w-4 shrink-0" />}
+                      <span>{tech}</span>
+                    </span>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-              <span className="font-mono text-xs text-[#998f8f]">
-                {project.repoFullName}
-              </span>
+            <div className="mt-8 flex items-center justify-start border-t border-white/10 pt-5">
               <a
                 href={project.githubUrl}
                 target="_blank"
