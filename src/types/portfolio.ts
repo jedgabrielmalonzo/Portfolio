@@ -112,7 +112,28 @@ export type TechIconKey =
   | "ml"
   | "iotsensors"
   | "googleoauth"
-  | "paypal";
+  | "paypal"
+  | "sql"
+  | "r"
+  | "cpp"
+  | "mariadb"
+  | "firestore"
+  | "realtimedb"
+  | "androidstudio"
+  | "eclipse"
+  | "figma"
+  | "vercel"
+  | "canva"
+  | "googledrive"
+  | "googledocs"
+  | "gmail"
+  | "xampp"
+  | "weka"
+  | "rapidminer"
+  | "virtualbox"
+  | "kalilinux"
+  | "oracle"
+  | "anaconda";
 
 export interface StackTool {
   name: string;

@@ -23,7 +23,7 @@ export function TechStackSection() {
           {STACK_CATEGORIES.map((category) => (
             <div
               key={category.id}
-              className="grid grid-cols-1 items-start gap-5 border-t border-white/[0.08] pt-8 md:grid-cols-[210px_1fr]"
+              className="grid grid-cols-1 items-start gap-5 border-t border-white/[0.08] pt-8 md:grid-cols-[240px_1fr]"
             >
               <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-[#6a6b6e] sm:text-3xl">
                 {category.label}

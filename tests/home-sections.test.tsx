@@ -65,20 +65,23 @@ describe("ExperienceSection", () => {
 });
 
 describe("TechStackSection", () => {
-  it("renders Tajmirul-style 2-column categories without MY STACK badge and uses vector icons", () => {
+  it("renders updated 2-column categories without MY STACK badge and uses geometric vector icons", () => {
     const { container } = render(<TechStackSection />);
 
     expect(screen.queryByText(/MY STACK/i)).not.toBeInTheDocument();
-    expect(screen.getByText("FRONTEND")).toBeInTheDocument();
-    expect(screen.getByText("MOBILE & IOT")).toBeInTheDocument();
-    expect(screen.getByText("BACKEND & DATABASE")).toBeInTheDocument();
-    expect(screen.getByText("AI & TOOLS")).toBeInTheDocument();
+    expect(screen.getByText("PROGRAMMING LANGUAGES")).toBeInTheDocument();
+    expect(screen.getByText("DATABASES")).toBeInTheDocument();
+    expect(screen.getByText("DEVELOPMENT TOOLS")).toBeInTheDocument();
+    expect(screen.getByText("SOFTWARE & PLATFORMS")).toBeInTheDocument();
 
+    expect(screen.getByText("JavaScript")).toBeInTheDocument();
     expect(screen.getByText("TypeScript")).toBeInTheDocument();
     expect(screen.getByText("Flutter")).toBeInTheDocument();
-    expect(screen.getByText("ESP32")).toBeInTheDocument();
-    expect(screen.getByText("PostgreSQL")).toBeInTheDocument();
-    expect(screen.getByText("Gemini AI")).toBeInTheDocument();
+    expect(screen.getByText("Supabase")).toBeInTheDocument();
+    expect(screen.getByText("Firebase Firestore")).toBeInTheDocument();
+    expect(screen.getByText("Visual Studio Code")).toBeInTheDocument();
+    expect(screen.getByText("Kali Linux")).toBeInTheDocument();
+    expect(screen.getByText("Anaconda")).toBeInTheDocument();
 
     // Ensure every tech icon uses geometric SVG paths/shapes rather than fallback <text> badges
     expect(container.querySelectorAll("svg text")).toHaveLength(0);

@@ -435,6 +435,206 @@ export function TechIcon({ icon, className = "h-7 w-7" }: TechIconProps) {
           <path d="M14.2 24.5H12.2L14 12.5H18.9C21.3 12.5 22.8 13.7 22.4 16C22 18.6 20 20 17.4 20H15.8L15.1 24.5H14.2Z" fill="#00CF92" opacity="0.9" />
         </svg>
       );
+
+    case "sql":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#0F2942" />
+          <ellipse cx="16" cy="10" rx="8" ry="3" fill="#38BDF8" />
+          <path d="M8 10V16C8 17.7 11.6 19 16 19C20.4 19 24 17.7 24 16V10" stroke="#38BDF8" strokeWidth="1.8" />
+          <path d="M8 16V22C8 23.7 11.6 25 16 25C20.4 25 24 23.7 24 22V16" stroke="#7DD3FC" strokeWidth="1.8" />
+        </svg>
+      );
+
+    case "r":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#172554" />
+          <ellipse cx="14.5" cy="15.5" rx="9" ry="6.5" stroke="#94A3B8" strokeWidth="2.2" />
+          <path d="M14 23.5V12.5H18.8C20.7 12.5 21.8 13.5 21.8 15.1C21.8 16.6 20.8 17.6 19.1 17.8L22.2 23.5M14 17.8H18.6" stroke="#38BDF8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case "cpp":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <path d="M16 4L26.4 10V22L16 28L5.6 22V10L16 4Z" fill="#00599C" />
+          <path d="M15.8 12.3C13.1 11.1 10.2 12.8 10.2 16C10.2 19.2 13.1 20.9 15.8 19.7" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M19 14.3V17.7M17.3 16H20.7M23 14.3V17.7M21.3 16H24.7" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+
+    case "mariadb":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#002B49" />
+          <path d="M7.5 21.5C9.5 14 14 9.5 19.5 9.5C21.8 9.5 23.5 10.8 24.5 12.5C22.4 12.5 20.8 13.5 20.5 15.5C20.2 17.6 22 19.8 23.8 21.2C20.5 21.2 18.2 19.4 17 17C14.8 17.4 12 19.4 10.5 21.5H7.5Z" fill="#C0765A" stroke="#FFFFFF" strokeWidth="1.2" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case "firestore":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#1F2937" />
+          <path d="M16 7L24 11L16 15L8 11L16 7Z" fill="#FFCA28" />
+          <path d="M8 16L16 20L24 16" stroke="#FFA000" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M8 21L16 25L24 21" stroke="#F57C00" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case "realtimedb":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#1F2937" />
+          <path d="M10 21.5L12.5 8.5L17 16.5L10 21.5Z" fill="#FFA000" />
+          <path d="M10 21.5L19 11L21.5 21.5L15.8 24.8L10 21.5Z" fill="#FFCA28" />
+          <circle cx="22.5" cy="9.5" r="2.2" fill="#4ADE80" />
+        </svg>
+      );
+
+    case "androidstudio":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#0F291E" />
+          <circle cx="16" cy="14" r="6.5" stroke="#3DDC84" strokeWidth="2" />
+          <path d="M16 7V10M11.5 24.5L16 14L20.5 24.5M12.2 20H19.8" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case "eclipse":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#1E1B4B" />
+          <circle cx="17" cy="16" r="8.5" fill="#4F46E5" />
+          <path d="M9.5 16C9.5 11.3 13.3 7.5 18 7.5C12.5 7.5 8 11.3 8 16C8 20.7 12.5 24.5 18 24.5C13.3 24.5 9.5 20.7 9.5 16Z" fill="#F59E0B" />
+          <path d="M9 13.5H25M8.5 16H25.5M9 18.5H25" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      );
+
+    case "figma":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#18181B" />
+          <path d="M12.5 6.5H16V13H12.5C10.7 13 9.2 11.5 9.2 9.75C9.2 8 10.7 6.5 12.5 6.5Z" fill="#F24E1E" />
+          <path d="M16 6.5H19.5C21.3 6.5 22.8 8 22.8 9.75C22.8 11.5 21.3 13 19.5 13H16V6.5Z" fill="#FF7262" />
+          <path d="M12.5 13H16V19.5H12.5C10.7 19.5 9.2 18 9.2 16.25C9.2 14.5 10.7 13 12.5 13Z" fill="#A259FF" />
+          <circle cx="19.4" cy="16.25" r="3.25" fill="#1ABCFE" />
+          <path d="M12.5 19.5H16V22.75C16 24.5 14.5 26 12.75 26C10.8 26 9.2 24.5 9.2 22.75C9.2 21 10.7 19.5 12.5 19.5Z" fill="#0ACF83" />
+        </svg>
+      );
+
+    case "vercel":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#09090B" />
+          <path d="M16 8L24.5 22.8H7.5L16 8Z" fill="#FFFFFF" />
+        </svg>
+      );
+
+    case "canva":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <circle cx="16" cy="16" r="14.5" fill="url(#canva-grad)" />
+          <path d="M20.2 12.2C18.8 10.7 16.5 10.5 14.7 11.6C12.3 13.1 11.4 16.7 12.8 19.2C14.1 21.5 17.2 22.1 19.5 20.5" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" />
+          <defs>
+            <linearGradient id="canva-grad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#00C4CC" />
+              <stop offset="1" stopColor="#7D2AE8" />
+            </linearGradient>
+          </defs>
+        </svg>
+      );
+
+    case "googledrive":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#18181B" />
+          <path d="M12.5 7.5H19.5L25.5 18H18.5L12.5 7.5Z" fill="#FBBC05" />
+          <path d="M12.5 7.5L6.5 18L10 24L16 13.5L12.5 7.5Z" fill="#0F9D58" />
+          <path d="M10 24H22L25.5 18H13.5L10 24Z" fill="#4285F4" />
+        </svg>
+      );
+
+    case "googledocs":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#172554" />
+          <path d="M9.5 6.5H18.5L22.5 10.5V25.5H9.5V6.5Z" fill="#4285F4" />
+          <path d="M18.5 6.5V10.5H22.5L18.5 6.5Z" fill="#A5C8FF" />
+          <path d="M12.5 14H19.5M12.5 17.5H19.5M12.5 21H17" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+
+    case "gmail":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#FFFFFF" />
+          <path d="M7 12V22.5H10.5V15L16 19L21.5 15V22.5H25V12C25 10.5 23.3 9.7 22.1 10.6L16 15L9.9 10.6C8.7 9.7 7 10.5 7 12Z" fill="#EA4335" />
+          <path d="M7 12V22.5H10.5V15L7 12Z" fill="#4285F4" />
+          <path d="M25 12V22.5H21.5V15L25 12Z" fill="#34A853" />
+          <path d="M21.5 15L25 12C25 10.5 23.3 9.7 22.1 10.6L21.5 11.1V15Z" fill="#FBBC05" />
+        </svg>
+      );
+
+    case "xampp":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#FB7A24" />
+          <path d="M9.5 9.5L22.5 22.5M22.5 9.5L9.5 22.5" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" />
+          <circle cx="16" cy="16" r="2.2" fill="#FB7A24" />
+        </svg>
+      );
+
+    case "weka":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#134E4A" />
+          <path d="M8.5 18.5C9.5 12.5 14 9.5 18.5 10.5C21 11 23 13 24.5 14.5L21 16C20 19.5 16.5 22.5 11.5 22.5L8.5 18.5Z" fill="#2DD4BF" />
+          <circle cx="19" cy="13.5" r="1.2" fill="#0F172A" />
+        </svg>
+      );
+
+    case "rapidminer":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#18181B" />
+          <path d="M16 7L24 11.5V20.5L16 25L8 20.5V11.5L16 7Z" stroke="#F97316" strokeWidth="2.2" />
+          <circle cx="16" cy="16" r="3.5" fill="#F97316" />
+        </svg>
+      );
+
+    case "virtualbox":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#1D4ED8" />
+          <path d="M7.5 16H11.5L14 10L17.5 22L20.5 14L22 16H24.5" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case "kalilinux":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#0F172A" />
+          <path d="M8 19C11 13.5 17 10.5 24 10.5C20.5 12.5 19.5 15 22 18C18.5 17.5 16 19 15 22.5C13 20.5 10.5 19.5 8 19Z" fill="#38BDF8" />
+        </svg>
+      );
+
+    case "oracle":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#2A0A0A" />
+          <rect x="6.5" y="11" width="19" height="10" rx="5" stroke="#F80000" strokeWidth="2.8" />
+        </svg>
+      );
+
+    case "anaconda":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <rect width="32" height="32" rx="8" fill="#052E16" />
+          <circle cx="16" cy="16" r="8" stroke="#44A833" strokeWidth="3.2" strokeDasharray="36 8" />
+          <circle cx="20.5" cy="9.5" r="2" fill="#86EFAC" />
+        </svg>
+      );
   }
 }
 
@@ -453,6 +653,7 @@ const TECH_NAME_TO_ICON_KEY: Record<string, TechIconKey> = {
   flutter: "flutter",
   dart: "dart",
   expo: "expo",
+  "expo go": "expo",
   esp32: "esp32",
   "arduino ide": "arduino",
   "node.js": "nodejs",
@@ -461,18 +662,41 @@ const TECH_NAME_TO_ICON_KEY: Record<string, TechIconKey> = {
   php: "php",
   java: "java",
   "c#": "csharp",
+  "c++": "cpp",
+  sql: "sql",
+  r: "r",
   postgresql: "postgresql",
   mysql: "mysql",
+  mariadb: "mariadb",
   supabase: "supabase",
   firebase: "firebase",
+  "firebase firestore": "firestore",
+  "firebase realtime database": "realtimedb",
   mongodb: "mongodb",
   "gemini ai": "gemini",
   "google gemini ai": "gemini",
   paddleocr: "paddleocr",
   unity: "unity",
+  "unity hub": "unity",
   git: "git",
   github: "github",
   "vs code": "vscode",
+  "visual studio code": "vscode",
+  "android studio": "androidstudio",
+  "eclipse ide": "eclipse",
+  figma: "figma",
+  vercel: "vercel",
+  canva: "canva",
+  "google drive": "googledrive",
+  "google docs": "googledocs",
+  gmail: "gmail",
+  xampp: "xampp",
+  weka: "weka",
+  rapidminer: "rapidminer",
+  "oracle vm virtualbox": "virtualbox",
+  "kali linux": "kalilinux",
+  "oracle live sql": "oracle",
+  anaconda: "anaconda",
   "machine learning": "ml",
   "iot sensors": "iotsensors",
   "google oauth": "googleoauth",
