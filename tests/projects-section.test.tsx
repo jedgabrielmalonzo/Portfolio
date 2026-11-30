@@ -12,11 +12,11 @@ describe("ProfileCard", () => {
     render(<ProfileCard />);
     expect(screen.getByText("Jed Gabriel Malonzo")).toBeInTheDocument();
     expect(
-      screen.getByText(/A Software & AI Developer building practical web, mobile, and smart systems\./i)
+      screen.getByText(/A Software Developer building practical web, mobile, and smart systems\./i)
     ).toBeInTheDocument();
     expect(screen.getByText("PERSONAL ID")).toBeInTheDocument();
-    expect(screen.getByText("001 / JM")).toBeInTheDocument();
-    expect(screen.getByText("jm.")).toBeInTheDocument();
+    expect(screen.getByText("001 / JAY")).toBeInTheDocument();
+    expect(screen.getByText("jay.")).toBeInTheDocument();
     expect(screen.getByText("NICE TO MEET YOU")).toBeInTheDocument();
     expect(screen.getByText("ALL ACCESS")).toBeInTheDocument();
     expect(

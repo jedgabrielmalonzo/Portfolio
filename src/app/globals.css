@@ -43,6 +43,33 @@
   html {
     scroll-behavior: auto;
   }
+
+  .cert-card,
+  .cert-card:hover,
+  .cert-card:focus-visible {
+    transform: none;
+    transition: none;
+  }
+}
+
+.cert-card {
+  transform: rotate(var(--cert-rot, 0deg)) translateY(var(--cert-ty, 0px));
+  box-shadow:
+    0 12px 28px -14px rgba(0, 0, 0, 0.58),
+    0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.cert-card:hover,
+.cert-card:focus-visible {
+  transform: rotate(0deg) translateY(-6px) scale(1.035);
+  z-index: 20;
+  box-shadow:
+    0 24px 44px -16px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(74, 144, 226, 0.35);
 }
 
 @media print {

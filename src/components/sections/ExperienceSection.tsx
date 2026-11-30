@@ -1,12 +1,27 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Award, Calendar, GraduationCap } from "lucide-react";
+import {
+  CertificationIssuerLogo,
+  LaurelBranch,
+} from "@/components/icons/CertificationIcons";
 import { CERTIFICATIONS, EXPERIENCE, SEMINARS } from "@/data/credentials";
 import { cn } from "@/lib/utils";
 
 type CredentialTab = "certifications" | "seminars";
+
+const CARD_OFFSETS: Array<{ rot: string; ty: string }> = [
+  { rot: "-2deg", ty: "2px" },
+  { rot: "1.8deg", ty: "-3px" },
+  { rot: "-1.5deg", ty: "2px" },
+  { rot: "2.1deg", ty: "-3px" },
+  { rot: "-1.9deg", ty: "3px" },
+  { rot: "1.6deg", ty: "-2px" },
+  { rot: "-2deg", ty: "2px" },
+];
 
 export function ExperienceSection() {
   const [tab, setTab] = useState<CredentialTab>("certifications");
@@ -126,25 +141,60 @@ export function ExperienceSection() {
         </div>
 
         {tab === "certifications" ? (
-          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {CERTIFICATIONS.map((cert) => (
-              <div
-                key={cert.id}
-                data-testid="cert-card"
-                className="rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 transition-colors hover:border-[#4A90E2]/45"
-              >
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4A90E2]">
-                  {cert.issuer}
-                </p>
-                <h4 className="mt-1.5 text-sm font-semibold leading-snug text-white">
-                  {cert.title}
-                </h4>
-                <p className="mt-2 font-mono text-[11px] text-[#998f8f]">
-                  Issued {cert.issued}
-                  {cert.expires ? ` · Expires ${cert.expires}` : ""}
-                </p>
-              </div>
-            ))}
+          <div className="mt-6 grid grid-cols-1 gap-5 py-2 sm:grid-cols-2 xl:grid-cols-3">
+            {CERTIFICATIONS.map((cert, idx) => {
+              const offset = CARD_OFFSETS[idx % CARD_OFFSETS.length];
+              const isExternal = cert.verifyUrl?.startsWith("http");
+              return (
+                <a
+                  key={cert.id}
+                  href={cert.verifyUrl ?? "#"}
+                  data-testid="cert-card"
+                  aria-label={`Verify ${cert.title} credential from ${cert.issuer}`}
+                  {...(isExternal
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : { target: "_blank" })}
+                  style={
+                    {
+                      "--cert-rot": offset.rot,
+                      "--cert-ty": offset.ty,
+                    } as CSSProperties
+                  }
+                  className="cert-card group relative flex h-full flex-col items-center rounded-xl bg-gradient-to-b from-[#faf7f3] to-white px-4 py-5 text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4A90E2]"
+                >
+                  {/* Inset double border */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-[6px] rounded-lg border border-neutral-200/90 transition-colors group-hover:border-[#00509d]/35"
+                  />
+
+                  <span className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 bg-white p-1.5 shadow-2xs">
+                    <CertificationIssuerLogo
+                      issuerKey={cert.issuerKey}
+                      className="h-6 w-6"
+                    />
+                  </span>
+
+                  <h4 className="relative mt-3 text-[13px] font-semibold leading-snug text-[#151312]">
+                    {cert.title}
+                  </h4>
+
+                  <p className="relative mt-1 font-mono text-[9.5px] uppercase tracking-wider text-neutral-500">
+                    {cert.issuer}
+                  </p>
+
+                  <span className="relative mt-auto flex items-center gap-1.5 pt-4 text-neutral-400 transition-colors group-hover:text-[#00509d]">
+                    <LaurelBranch />
+                    <span className="font-mono text-[9px] font-medium uppercase tracking-[0.16em]">
+                      Verify
+                    </span>
+                    <span className="inline-flex -scale-x-100">
+                      <LaurelBranch />
+                    </span>
+                  </span>
+                </a>
+              );
+            })}
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">

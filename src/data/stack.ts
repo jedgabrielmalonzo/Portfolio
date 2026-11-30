@@ -29,7 +29,7 @@ export const STACK_CATEGORIES: StackCategory[] = [
   },
   {
     id: "backend-db",
-    label: "BACKEND & DB",
+    label: "BACKEND & DATABASE",
     items: [
       { name: "Node.js", icon: "nodejs" },
       { name: "Express.js", icon: "express" },

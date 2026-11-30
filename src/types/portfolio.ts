@@ -54,12 +54,18 @@ export interface ExperienceItem {
   technologies: string[];
 }
 
+export type CertificationIssuerKey = "sap" | "google" | "oracle" | "adbi";
+
 export interface CertificationItem {
   id: string;
   title: string;
   issuer: string;
+  issuerKey: CertificationIssuerKey;
   issued: string;
   expires?: string;
+  credentialTrack?: string;
+  verifyUrl?: string;
+  badgeImage?: string;
 }
 
 export interface SeminarItem {

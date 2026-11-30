@@ -221,7 +221,7 @@ export function ProfileCard({
           {/* Top ID Metadata */}
           <div className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6a6b6e]">
             <span>PERSONAL ID</span>
-            <span>001 / JM</span>
+            <span>001 / JAY</span>
           </div>
 
           {/* Colored Accent Panel with Sharp 600x600 Headshot + jm. */}
@@ -244,7 +244,7 @@ export function ProfileCard({
 
             <div className="flex min-w-0 flex-1 flex-col items-end justify-between self-stretch text-right">
               <span className="font-display text-4xl font-black leading-none tracking-tighter">
-                jm.
+                jay.
               </span>
               <span className="font-mono text-[9px] font-bold uppercase tracking-[0.12em] opacity-85">
                 NICE TO MEET YOU

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { TechStackSection } from "@/components/sections/TechStackSection";
@@ -30,6 +30,31 @@ describe("ExperienceSection", () => {
       screen.getByText(/T\.I\.P\. TechX Summit 2026: Creating What's Next/i)
     ).toBeInTheDocument();
   });
+
+  it("renders tilted verify certification cards as external links", () => {
+    render(<ExperienceSection />);
+
+    const certCards = screen.getAllByTestId("cert-card");
+    expect(certCards).toHaveLength(7);
+
+    const sapCard = certCards[0];
+    expect(sapCard.tagName).toBe("A");
+    expect(within(sapCard).getByText(/Verify/i)).toBeInTheDocument();
+    expect(sapCard.className).not.toContain("-m-1.5");
+
+    // SAP cert links to Credly (external)
+    expect(sapCard).toHaveAttribute(
+      "href",
+      "https://www.credly.com/badges/102174f9-2e18-439a-8951-957475863475/public_url"
+    );
+    expect(sapCard).toHaveAttribute("target", "_blank");
+    expect(sapCard).toHaveAttribute("rel", "noopener noreferrer");
+
+    // ADBI cert (last card) links to the local PDF
+    const adbiCard = certCards[6];
+    expect(adbiCard).toHaveAttribute("href", "/certificates/adbi-cybersecurity.pdf");
+    expect(adbiCard).toHaveAttribute("target", "_blank");
+  });
 });
 
 describe("TechStackSection", () => {
@@ -39,7 +64,7 @@ describe("TechStackSection", () => {
     expect(screen.queryByText(/MY STACK/i)).not.toBeInTheDocument();
     expect(screen.getByText("FRONTEND")).toBeInTheDocument();
     expect(screen.getByText("MOBILE & IOT")).toBeInTheDocument();
-    expect(screen.getByText("BACKEND & DB")).toBeInTheDocument();
+    expect(screen.getByText("BACKEND & DATABASE")).toBeInTheDocument();
     expect(screen.getByText("AI & TOOLS")).toBeInTheDocument();
 
     expect(screen.getByText("TypeScript")).toBeInTheDocument();
