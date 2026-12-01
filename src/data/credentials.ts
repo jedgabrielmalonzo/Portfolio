@@ -110,6 +110,16 @@ export const CERTIFICATIONS: CertificationItem[] = [
     credentialTrack: "Cybersecurity & Digital Resilience",
     verifyUrl: "/certificates/adbi-cybersecurity.pdf",
   },
+  {
+    id: "cisco-networking-basics",
+    title: "Networking Basics",
+    issuer: "Cisco Networking Academy",
+    issuerKey: "cisco",
+    issued: "December 2026",
+    credentialTrack: "Networking Fundamentals",
+    verifyUrl:
+      "https://www.credly.com/badges/b66cf76d-f870-42f2-9cf4-d5efa55fcdc6/linked_in?t=tpdi85",
+  },
 ];
 
 export const SEMINARS: SeminarItem[] = [

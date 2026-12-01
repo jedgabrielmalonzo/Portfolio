@@ -8,7 +8,7 @@ import { PROJECTS } from "@/data/projects";
 import { buildFallbackGithubPayload, mergeGithubStats } from "@/lib/portfolio";
 
 describe("ExperienceSection", () => {
-  it("renders all 3 experience roles, 7 certifications, and switches to 4 seminars", () => {
+  it("renders all 3 experience roles, 8 certifications, and switches to 4 seminars", () => {
     render(<ExperienceSection />);
 
     expect(
@@ -19,10 +19,11 @@ describe("ExperienceSection", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/Member — AWS Student Organization/i)).toBeInTheDocument();
 
-    expect(screen.getAllByTestId("cert-card")).toHaveLength(7);
+    expect(screen.getAllByTestId("cert-card")).toHaveLength(8);
     expect(
       screen.getByText(/SAP Certified – SAP Generative AI Developer – ABAP Cloud/i)
     ).toBeInTheDocument();
+    expect(screen.getByText(/Networking Basics/i)).toBeInTheDocument();
 
     const certTab = screen.getByRole("tab", { name: /^Certifications$/i });
     const seminarTab = screen.getByRole("tab", { name: /^Seminars$/i });
@@ -40,7 +41,7 @@ describe("ExperienceSection", () => {
     render(<ExperienceSection />);
 
     const certCards = screen.getAllByTestId("cert-card");
-    expect(certCards).toHaveLength(7);
+    expect(certCards).toHaveLength(8);
 
     const sapCard = certCards[0];
     expect(sapCard.tagName).toBe("A");
@@ -57,10 +58,19 @@ describe("ExperienceSection", () => {
     expect(sapCard).toHaveAttribute("target", "_blank");
     expect(sapCard).toHaveAttribute("rel", "noopener noreferrer");
 
-    // ADBI cert (last card) links to the local PDF
+    // ADBI cert links to the local PDF
     const adbiCard = certCards[6];
     expect(adbiCard).toHaveAttribute("href", "/certificates/adbi-cybersecurity.pdf");
     expect(adbiCard).toHaveAttribute("target", "_blank");
+
+    // Cisco Networking Basics cert links to Credly (external)
+    const ciscoCard = certCards[7];
+    expect(ciscoCard).toHaveAttribute(
+      "href",
+      "https://www.credly.com/badges/b66cf76d-f870-42f2-9cf4-d5efa55fcdc6/linked_in?t=tpdi85"
+    );
+    expect(ciscoCard).toHaveAttribute("target", "_blank");
+    expect(ciscoCard).toHaveAttribute("rel", "noopener noreferrer");
   });
 });
 

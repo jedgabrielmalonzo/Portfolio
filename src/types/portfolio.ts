@@ -55,7 +55,7 @@ export interface ExperienceItem {
   technologies: string[];
 }
 
-export type CertificationIssuerKey = "sap" | "google" | "oracle" | "adbi";
+export type CertificationIssuerKey = "sap" | "google" | "oracle" | "adbi" | "cisco";
 
 export interface CertificationItem {
   id: string;

@@ -19,9 +19,9 @@ describe("PrintableResume (/cv)", () => {
     expect(screen.getByText(/Antipolo City, Philippines/i)).toBeInTheDocument();
     expect(screen.getByText(/jedgabrielmalonzo@gmail\.com/i)).toBeInTheDocument();
 
-    // All 8 projects & 7 certifications & 4 seminars present
+    // All 8 projects & 8 certifications & 4 seminars present
     expect(screen.getAllByTestId("cv-project-row")).toHaveLength(8);
-    expect(screen.getAllByTestId("cv-cert-row")).toHaveLength(7);
+    expect(screen.getAllByTestId("cv-cert-row")).toHaveLength(8);
     expect(screen.getAllByTestId("cv-seminar-row")).toHaveLength(4);
 
     // Privacy check

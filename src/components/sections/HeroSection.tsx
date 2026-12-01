@@ -13,7 +13,7 @@ interface HeroSectionProps {
 export function HeroSection({ publicReposCount }: HeroSectionProps) {
   const stats = [
     { value: "+08", label: "PROJECTS\nSHIPPED" },
-    { value: "+07", label: "CLOUD & AI\nCERTIFICATIONS" },
+    { value: "+08", label: "CLOUD & AI\nCERTIFICATIONS" },
     { value: `+${publicReposCount}`, label: "PUBLIC GITHUB\nREPOSITORIES" },
   ];
 
