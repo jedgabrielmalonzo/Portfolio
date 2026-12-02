@@ -65,15 +65,15 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
       >
       <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl">
-          <span className="block text-white">RECENT</span>
-          <span className="block text-[#6a6b6e]">PROJECTS</span>
+          <span className="block text-[var(--text-ink)]">RECENT</span>
+          <span className="block text-[var(--text-subtle)]">PROJECTS</span>
         </h2>
 
         {/* Filter Pills */}
         <div
           role="group"
           aria-label="Filter projects by category"
-          className="flex flex-wrap gap-1.5 rounded-2xl border border-white/10 bg-[#1c1a19] p-1"
+          className="flex flex-wrap gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
         >
           {FILTER_TABS.map((tab) => {
             const active = selectedCategory === tab;
@@ -85,7 +85,7 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
                 onClick={() => setSelectedCategory(tab)}
                 className={cn(
                   "relative rounded-xl px-3 py-1.5 text-xs font-medium transition-colors",
-                  active ? "text-white font-semibold" : "text-[#998f8f] hover:text-white"
+                  active ? "text-white font-semibold" : "text-[var(--text-muted)] hover:text-[var(--text-ink)]"
                 )}
               >
                 {active && (
@@ -117,11 +117,11 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.04, ease: "easeInOut" }}
-              className="group flex w-full items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 text-left transition-colors hover:border-[#4A90E2]/45 hover:bg-[#23201e] sm:gap-6 sm:p-5"
+              className="group flex w-full items-center gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-left transition-colors hover:border-[#4A90E2]/45 hover:bg-[var(--bg-surface-elevated)] sm:gap-6 sm:p-5"
             >
               {/* Left Thumbnail Logo / Fallback Icon */}
               {project.logoSrc ? (
-                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-[#151312] sm:h-20 sm:w-20">
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] sm:h-20 sm:w-20">
                   <Image
                     src={project.logoSrc}
                     alt={`${project.title} logo`}
@@ -147,26 +147,26 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
 
               {/* Project Details */}
               <div className="min-w-0 flex-1">
-                <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
+                <h3 className="font-display text-lg font-bold tracking-tight text-[var(--text-ink)] sm:text-xl">
                   {project.title}
                 </h3>
-                <p className="mt-1 line-clamp-1 text-sm text-[#998f8f]">
+                <p className="mt-1 line-clamp-1 text-sm text-[var(--text-muted)]">
                   {project.subtitle}
                 </p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                  <span className="mr-1 font-mono text-[11px] text-[#4A90E2]">
+                  <span className="mr-1 font-mono text-[11px] text-[var(--text-accent)]">
                     {project.logoSrc ? `${project.role} · ${project.year}` : project.role}
                   </span>
                   {project.technologies.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-white/10 bg-[#151312] px-2 py-0.5 font-mono text-[11px] text-[#c9c2c2]"
+                      className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2 py-0.5 font-mono text-[11px] text-[var(--text-tertiary)]"
                     >
                       {tech}
                     </span>
                   ))}
                   {project.technologies.length > 3 && (
-                    <span className="font-mono text-[11px] text-[#6a6b6e]">
+                    <span className="font-mono text-[11px] text-[var(--text-subtle)]">
                       +{project.technologies.length - 3}
                     </span>
                   )}
@@ -174,7 +174,7 @@ export function ProjectsSection({ projects }: { projects: EnrichedProject[] }) {
               </div>
 
               {/* Right Diagonal Arrow */}
-              <ArrowUpRight className="h-5 w-5 shrink-0 text-[#4A90E2] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
+              <ArrowUpRight className="h-5 w-5 shrink-0 text-[var(--text-accent)] transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </motion.button>
           );
         })}

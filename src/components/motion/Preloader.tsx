@@ -72,15 +72,15 @@ export function Preloader() {
           initial={{ y: 0 }}
           animate={{ y: phase === "exiting" ? "-115%" : 0 }}
           transition={{ duration: 0.78, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#151312] pointer-events-none select-none"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--bg-canvas)] pointer-events-none select-none"
           aria-hidden="true"
         >
-          <div className="flex items-center font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+          <div className="flex items-center font-display text-4xl font-semibold tracking-tight text-[var(--text-ink)] sm:text-5xl">
             <span>{GREETINGS[index]}</span>
           </div>
 
           <svg
-            className="pointer-events-none absolute top-[calc(100%-1px)] left-0 h-44 w-full fill-[#151312]"
+            className="pointer-events-none absolute top-[calc(100%-1px)] left-0 h-44 w-full fill-[var(--bg-canvas)]"
             viewBox={`0 0 ${viewportWidth} 320`}
             preserveAspectRatio="none"
           >

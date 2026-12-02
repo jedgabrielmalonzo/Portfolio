@@ -7,9 +7,8 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
-import { FileText, Github, Linkedin } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import {
   applyDragStep,
@@ -204,7 +203,7 @@ export function ProfileCard({
           data-testid="lanyard-card"
           onPointerDown={handleCardPointerDown}
           style={{ transformOrigin: "50% 0px", touchAction: "none" }}
-          className="relative z-20 mx-auto max-w-[276px] cursor-grab select-none rounded-2xl border border-black/10 bg-[#f4f2ec] px-5 pt-6 pb-5 text-[#151312] shadow-[0_28px_60px_rgba(0,0,0,0.55)] active:cursor-grabbing"
+          className="relative z-20 mx-auto max-w-[276px] cursor-grab select-none rounded-2xl border border-black/10 bg-[#f4f2ec] px-5 pt-6 pb-5 text-[#151312] shadow-[var(--shadow-badge)] active:cursor-grabbing"
         >
           {/* Metallic Clip + Slot Cutout */}
           <div
@@ -263,8 +262,8 @@ export function ProfileCard({
             </p>
           </div>
 
-          {/* Kept 3 Profile Links: 1. GitHub, 2. LinkedIn, 3. CV */}
-          <div className="mt-4 flex items-center justify-between gap-1.5">
+          {/* Profile Links: GitHub and LinkedIn */}
+          <div className="mt-4 flex items-center justify-between gap-2">
             <a
               href={PROFILE.githubUrl}
               target="_blank"
@@ -287,15 +286,6 @@ export function ProfileCard({
               <Linkedin className="h-3.5 w-3.5 shrink-0" />
               LinkedIn
             </a>
-            <Link
-              href="/cv"
-              aria-label="View CV"
-              onPointerDown={(e) => e.stopPropagation()}
-              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[#151312]/15 bg-white/80 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[#151312] transition-colors hover:border-[#00509d] hover:bg-[#00509d] hover:text-white"
-            >
-              <FileText className="h-3.5 w-3.5 shrink-0" />
-              CV
-            </Link>
           </div>
 
           {/* Bottom Barcode + ALL ACCESS */}
@@ -324,7 +314,7 @@ export function ProfileCard({
         </div>
 
         {/* Instruction Caption */}
-        <p className="mt-4 text-center font-mono text-[11px] text-[#998f8f]">
+        <p className="mt-4 text-center font-mono text-[11px] text-[var(--text-muted)]">
           Click and drag the badge to swing it.
         </p>
       </div>

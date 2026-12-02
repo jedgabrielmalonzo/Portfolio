@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import { SoundEffectsProvider } from "@/components/audio/SoundEffectsProvider";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -36,6 +37,8 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("portfolio-theme");var m=(t==="light"||t==="dark")?t:"dark";var r=document.documentElement;r.classList.remove("light","dark");r.classList.add(m);r.dataset.theme=m;r.style.colorScheme=m;}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -44,11 +47,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${poppins.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#151312] font-sans text-white antialiased">
-        <SoundEffectsProvider />
-        {children}
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-[var(--bg-canvas)] font-sans text-[var(--text-ink)] antialiased">
+        <ThemeProvider>
+          <SoundEffectsProvider />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

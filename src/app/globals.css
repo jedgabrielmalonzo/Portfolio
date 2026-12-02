@@ -1,5 +1,56 @@
 @import "tailwindcss";
 
+:root,
+html.dark {
+  --bg-canvas: #151312;
+  --bg-surface: #1c1a19;
+  --bg-surface-elevated: #23201e;
+  --bg-inset: #151312;
+  --bg-nav: rgba(34, 34, 34, 0.85);
+  --bg-nav-item: rgba(26, 24, 23, 0.9);
+  --bg-pill-subtle: rgba(255, 255, 255, 0.05);
+  --text-ink: #ffffff;
+  --text-secondary: #d6d0d0;
+  --text-tertiary: #c9c2c2;
+  --text-muted: #998f8f;
+  --text-subtle: #6a6b6e;
+  --text-accent: #4A90E2;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.15);
+  --border-strong: rgba(255, 255, 255, 0.25);
+  --border-nav: rgba(182, 180, 189, 0.2);
+  --shadow-nav: 0 14px 38px rgba(0, 0, 0, 0.45);
+  --shadow-badge: 0 28px 60px rgba(0, 0, 0, 0.55);
+  --error-text: #fca5a5;
+  --error-bg: rgba(239, 68, 68, 0.1);
+  --error-border: rgba(239, 68, 68, 0.3);
+}
+
+html.light {
+  --bg-canvas: #f5f3ef;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f8f6f2;
+  --bg-inset: #efece6;
+  --bg-nav: rgba(255, 255, 255, 0.88);
+  --bg-nav-item: rgba(242, 239, 233, 0.95);
+  --bg-pill-subtle: rgba(21, 19, 18, 0.05);
+  --text-ink: #151312;
+  --text-secondary: #3d3936;
+  --text-tertiary: #4f4a46;
+  --text-muted: #65605c;
+  --text-subtle: #9c9690;
+  --text-accent: #00509d;
+  --border-subtle: rgba(21, 19, 18, 0.1);
+  --border-medium: rgba(21, 19, 18, 0.15);
+  --border-strong: rgba(21, 19, 18, 0.28);
+  --border-nav: rgba(21, 19, 18, 0.12);
+  --shadow-nav: 0 14px 38px rgba(21, 19, 18, 0.12);
+  --shadow-badge: 0 24px 48px rgba(21, 19, 18, 0.18);
+  --error-text: #b91c1c;
+  --error-bg: rgba(239, 68, 68, 0.08);
+  --error-border: rgba(220, 38, 38, 0.3);
+}
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), var(--font-inter), ui-sans-serif, sans-serif;
@@ -20,13 +71,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #151312;
-    color: #ffffff;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
   }
 
   body {
-    background-color: #151312;
-    color: #ffffff;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
     font-family: var(--font-sans);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -39,6 +90,37 @@
   }
 }
 
+/* Left-to-right View Transition wipe for theme switching */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@keyframes theme-wipe-ltr {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  45% {
+    clip-path: inset(0 0% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0% 0 100%);
+  }
+}
+
+.theme-ltr-wipe {
+  animation: theme-wipe-ltr 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -49,6 +131,10 @@
   .cert-card:focus-visible {
     transform: none;
     transition: none;
+  }
+
+  .theme-ltr-wipe {
+    animation: none;
   }
 }
 
@@ -63,6 +149,12 @@
   will-change: transform;
 }
 
+html.light .cert-card {
+  box-shadow:
+    0 12px 28px -14px rgba(21, 19, 18, 0.2),
+    0 0 0 1px rgba(21, 19, 18, 0.08);
+}
+
 .cert-card:hover,
 .cert-card:focus-visible {
   transform: rotate(0deg) translateY(-6px) scale(1.035);
@@ -70,6 +162,13 @@
   box-shadow:
     0 24px 44px -16px rgba(0, 0, 0, 0.75),
     0 0 0 1px rgba(74, 144, 226, 0.35);
+}
+
+html.light .cert-card:hover,
+html.light .cert-card:focus-visible {
+  box-shadow:
+    0 22px 40px -16px rgba(21, 19, 18, 0.25),
+    0 0 0 1px rgba(0, 80, 157, 0.35);
 }
 
 @media print {

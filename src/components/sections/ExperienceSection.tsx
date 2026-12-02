@@ -32,8 +32,8 @@ export function ExperienceSection() {
         transition={{ duration: 0.55, ease: "easeInOut" }}
       >
         <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl">
-          <span className="block text-white">EXPERIENCE</span>
-          <span className="block text-[#6a6b6e]">&amp; CREDENTIALS</span>
+          <span className="block text-[var(--text-ink)]">EXPERIENCE</span>
+          <span className="block text-[var(--text-subtle)]">&amp; CREDENTIALS</span>
         </h2>
 
         {/* Experience & Leadership Timeline */}
@@ -45,24 +45,24 @@ export function ExperienceSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.05, ease: "easeInOut" }}
-              className="rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-5 sm:p-6"
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6"
             >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
+                <h3 className="font-display text-lg font-bold tracking-tight text-[var(--text-ink)] sm:text-xl">
                   {item.role}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-[#4A90E2]">
+                <p className="mt-1 text-sm font-medium text-[var(--text-accent)]">
                   {item.organization}
                 </p>
-                <p className="text-xs text-[#998f8f]">{item.context}</p>
+                <p className="text-xs text-[var(--text-muted)]">{item.context}</p>
               </div>
-              <span className="rounded-full border border-white/10 bg-[#151312] px-3 py-1 font-mono text-xs text-[#c9c2c2]">
+              <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3 py-1 font-mono text-xs text-[var(--text-tertiary)]">
                 {item.period}
               </span>
             </div>
 
-            <ul className="mt-4 space-y-1.5 text-sm leading-relaxed text-[#c9c2c2]">
+            <ul className="mt-4 space-y-1.5 text-sm leading-relaxed text-[var(--text-tertiary)]">
               {item.highlights.map((bullet) => (
                 <li key={bullet} className="flex items-start gap-2.5">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#4A90E2]" />
@@ -75,7 +75,7 @@ export function ExperienceSection() {
               {item.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-md border border-white/10 bg-[#151312] px-2.5 py-0.5 font-mono text-[11px] text-[#998f8f]"
+                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]"
                 >
                   {tech}
                 </span>
@@ -91,7 +91,7 @@ export function ExperienceSection() {
           <div
             role="tablist"
             aria-label="Certifications and seminars"
-            className="inline-flex gap-1.5 rounded-2xl border border-white/10 bg-[#1c1a19] p-1"
+            className="inline-flex gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1"
           >
             <button
               type="button"
@@ -102,7 +102,7 @@ export function ExperienceSection() {
                 "relative inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors",
                 tab === "certifications"
                   ? "text-[#151312]"
-                  : "text-[#998f8f] hover:text-white"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-ink)]"
               )}
             >
               {tab === "certifications" && (
@@ -125,7 +125,7 @@ export function ExperienceSection() {
                 "relative inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-colors",
                 tab === "seminars"
                   ? "text-[#151312]"
-                  : "text-[#998f8f] hover:text-white"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-ink)]"
               )}
             >
               {tab === "seminars" && (
@@ -200,16 +200,16 @@ export function ExperienceSection() {
                 key={seminar.id}
                 data-testid="seminar-card"
                 data-sound="hover"
-                className="rounded-2xl border border-white/[0.08] bg-[#1c1a19] p-4 transition-colors hover:border-[#4A90E2]/45"
+                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[#4A90E2]/45"
               >
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4A90E2]">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--text-accent)]">
                   {seminar.organizer}
                 </p>
-                <h4 className="mt-1.5 text-sm font-semibold leading-snug text-white">
+                <h4 className="mt-1.5 text-sm font-semibold leading-snug text-[var(--text-ink)]">
                   {seminar.title}
                 </h4>
-                <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#998f8f]">
-                  <Calendar className="h-3 w-3 text-[#4A90E2]" />
+                <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+                  <Calendar className="h-3 w-3 text-[var(--text-accent)]" />
                   {seminar.date} · {seminar.location}
                 </p>
               </div>

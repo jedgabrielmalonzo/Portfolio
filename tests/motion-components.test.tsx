@@ -72,13 +72,15 @@ describe("Preloader", () => {
 });
 
 describe("FloatingNav", () => {
-  it("renders all 6 portfolio links without any gear link", () => {
+  it("renders all 5 portfolio links and theme toggle without CV or gear links", () => {
     render(<FloatingNav activeRoute="/" />);
-    const labels = ["Home", "Projects", "Experience", "Stack", "CV", "Contact"];
+    const labels = ["Home", "Projects", "Experience", "Stack", "Contact"];
     for (const label of labels) {
       expect(screen.getByRole("link", { name: label })).toBeInTheDocument();
     }
+    expect(screen.queryByRole("link", { name: /cv/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /gear/i })).not.toBeInTheDocument();
+    expect(screen.getByTestId("theme-toggle")).toBeInTheDocument();
   });
 });
 

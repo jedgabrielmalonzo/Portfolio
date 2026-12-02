@@ -79,14 +79,14 @@ export function ContactSection() {
         transition={{ duration: 0.55, ease: "easeInOut" }}
       >
         <h2 className="font-display text-4xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl">
-          <span className="block text-white">LET&apos;S WORK</span>
-          <span className="block text-[#6a6b6e]">TOGETHER</span>
+          <span className="block text-[var(--text-ink)]">LET&apos;S WORK</span>
+          <span className="block text-[var(--text-subtle)]">TOGETHER</span>
         </h2>
 
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="mt-8 space-y-5 rounded-3xl border border-white/[0.08] bg-[#1c1a19] p-6 sm:p-8"
+        className="mt-8 space-y-5 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8"
       >
         {/* Hidden Honeypot */}
         <div className="sr-only" aria-hidden="true">
@@ -106,7 +106,7 @@ export function ContactSection() {
           <div>
             <label
               htmlFor="contact-name"
-              className="block font-mono text-xs font-medium uppercase tracking-wider text-[#998f8f]"
+              className="block font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]"
             >
               Name
             </label>
@@ -118,14 +118,14 @@ export function ContactSection() {
               placeholder="Your Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#4A90E2] focus:outline-none"
+              className="mt-2 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-3 text-sm text-[var(--text-ink)] placeholder:text-[var(--text-subtle)] focus:border-[#4A90E2] focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="contact-email"
-              className="block font-mono text-xs font-medium uppercase tracking-wider text-[#998f8f]"
+              className="block font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]"
             >
               Email
             </label>
@@ -137,7 +137,7 @@ export function ContactSection() {
               placeholder="you@company.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#4A90E2] focus:outline-none"
+              className="mt-2 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-3 text-sm text-[var(--text-ink)] placeholder:text-[var(--text-subtle)] focus:border-[#4A90E2] focus:outline-none"
             />
           </div>
         </div>
@@ -145,7 +145,7 @@ export function ContactSection() {
         <div>
           <label
             htmlFor="contact-message"
-            className="block font-mono text-xs font-medium uppercase tracking-wider text-[#998f8f]"
+            className="block font-mono text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]"
           >
             Message
           </label>
@@ -157,14 +157,14 @@ export function ContactSection() {
             placeholder="Tell me about the role, project, or collaboration..."
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#151312] px-4 py-3 text-sm text-white placeholder:text-[#6a6b6e] focus:border-[#4A90E2] focus:outline-none"
+            className="mt-2 w-full resize-y rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-4 py-3 text-sm text-[var(--text-ink)] placeholder:text-[var(--text-subtle)] focus:border-[#4A90E2] focus:outline-none"
           />
         </div>
 
         {errorMessage && (
           <p
             role="alert"
-            className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300"
+            className="rounded-xl border border-[var(--error-border)] bg-[var(--error-bg)] px-4 py-2.5 text-sm text-[var(--error-text)]"
           >
             {errorMessage}
           </p>
@@ -173,7 +173,7 @@ export function ContactSection() {
         {statusMessage && (
           <p
             role="status"
-            className="rounded-xl border border-[#4A90E2]/40 bg-[#4A90E2]/10 px-4 py-2.5 text-sm text-[#4A90E2]"
+            className="rounded-xl border border-[#4A90E2]/40 bg-[#4A90E2]/10 px-4 py-2.5 text-sm text-[var(--text-accent)]"
           >
             {statusMessage}
           </p>

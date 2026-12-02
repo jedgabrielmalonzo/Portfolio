@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { PROFILE } from "@/data/profile";
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-white/10 py-10 text-xs text-[#998f8f] print:hidden">
+    <footer className="mt-24 border-t border-[var(--border-subtle)] py-10 text-xs text-[var(--text-muted)] print:hidden">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
         <p>
           © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}
@@ -14,7 +13,7 @@ export function Footer() {
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-white"
+            className="transition-colors hover:text-[var(--text-ink)]"
           >
             GitHub
           </a>
@@ -22,13 +21,10 @@ export function Footer() {
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-white"
+            className="transition-colors hover:text-[var(--text-ink)]"
           >
             LinkedIn
           </a>
-          <Link href="/cv" className="transition-colors hover:text-[#4A90E2]">
-            Printable CV
-          </Link>
         </div>
       </div>
     </footer>

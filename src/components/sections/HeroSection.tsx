@@ -33,11 +33,11 @@ export function HeroSection({ publicReposCount }: HeroSectionProps) {
         transition={{ duration: 0.55, ease: "easeInOut" }}
       >
         <h1 className="font-display text-5xl font-bold uppercase leading-[0.94] tracking-tight sm:text-6xl xl:text-[72px]">
-          <span className="block text-white">SOFTWARE</span>
-          <span className="block text-[#6a6b6e]">DEVELOPER</span>
+          <span className="block text-[var(--text-ink)]">SOFTWARE</span>
+          <span className="block text-[var(--text-subtle)]">DEVELOPER</span>
         </h1>
 
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#998f8f] sm:text-lg">
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
           {PROFILE.careerObjective}
         </p>
 
@@ -45,10 +45,10 @@ export function HeroSection({ publicReposCount }: HeroSectionProps) {
         <div className="mt-10 grid grid-cols-3 gap-4 sm:max-w-lg sm:gap-8">
           {stats.map((stat) => (
             <div key={stat.label}>
-              <p className="font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+              <p className="font-display text-3xl font-bold tracking-tight text-[var(--text-ink)] sm:text-5xl">
                 {stat.value}
               </p>
-              <p className="mt-1.5 whitespace-pre-line font-mono text-[11px] font-medium uppercase tracking-wider text-[#998f8f]">
+              <p className="mt-1.5 whitespace-pre-line font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
                 {stat.label}
               </p>
             </div>

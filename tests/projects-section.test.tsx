@@ -11,7 +11,7 @@ import { mergeGithubStats } from "@/lib/portfolio";
 import { buildFallbackGithubPayload } from "@/lib/portfolio";
 
 describe("ProfileCard", () => {
-  it("renders unboxed lanyard badge with headshot, jm. panel, tagline, barcode, and 3 single-row links", () => {
+  it("renders unboxed lanyard badge with headshot, jay. panel, tagline, barcode, and GitHub/LinkedIn links without CV", () => {
     render(<ProfileCard />);
     expect(screen.getByText("Jed Gabriel Malonzo")).toBeInTheDocument();
     expect(
@@ -62,10 +62,7 @@ describe("ProfileCard", () => {
       "href",
       "https://www.linkedin.com/in/jed-gabriel-malonzo-3990a3359/"
     );
-    expect(screen.getByRole("link", { name: /View CV/i })).toHaveAttribute(
-      "href",
-      "/cv"
-    );
+    expect(screen.queryByRole("link", { name: /View CV/i })).not.toBeInTheDocument();
   });
 
   it("ignores hover movement and moves freely only on left-click drag", () => {

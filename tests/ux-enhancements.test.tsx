@@ -1,8 +1,10 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SoundEffectsProvider } from "@/components/audio/SoundEffectsProvider";
+import { FloatingNav } from "@/components/layout/FloatingNav";
+import { THEME_STORAGE_KEY, ThemeProvider } from "@/components/theme/ThemeProvider";
 import { easeInOutCubic, scrollToSection } from "@/lib/smooth-scroll";
-import { __resetSoundStateForTests } from "@/lib/sound-effects";
+import { __resetSoundStateForTests, playTypingSound } from "@/lib/sound-effects";
 
 describe("easeInOutCubic & scrollToSection", () => {
   const originalScrollTo = window.scrollTo;
@@ -81,12 +83,18 @@ describe("easeInOutCubic & scrollToSection", () => {
 
 describe("SoundEffectsProvider", () => {
   let oscCreated = 0;
+  let oscTypes: string[] = [];
+  let bufferSourcesCreated = 0;
+  let filterTypes: string[] = [];
   let resumeSpy: ReturnType<typeof vi.fn>;
   const originalAudioCtx = (window as unknown as { AudioContext?: unknown }).AudioContext;
 
   beforeEach(() => {
     __resetSoundStateForTests();
     oscCreated = 0;
+    oscTypes = [];
+    bufferSourcesCreated = 0;
+    filterTypes = [];
     resumeSpy = vi.fn().mockResolvedValue(undefined);
 
     class MockAudioContext {
@@ -97,16 +105,19 @@ describe("SoundEffectsProvider", () => {
       resume = resumeSpy;
       createOscillator() {
         oscCreated += 1;
-        return {
+        const osc = {
           type: "sine",
           frequency: {
             setValueAtTime: vi.fn(),
             exponentialRampToValueAtTime: vi.fn(),
           },
           connect: vi.fn(),
-          start: vi.fn(),
+          start: vi.fn(() => {
+            oscTypes.push(osc.type);
+          }),
           stop: vi.fn(),
         };
+        return osc;
       }
       createGain() {
         return {
@@ -122,6 +133,7 @@ describe("SoundEffectsProvider", () => {
         return { getChannelData: () => new Float32Array(1024) };
       }
       createBufferSource() {
+        bufferSourcesCreated += 1;
         return {
           buffer: null,
           connect: vi.fn(),
@@ -130,11 +142,24 @@ describe("SoundEffectsProvider", () => {
         };
       }
       createBiquadFilter() {
-        return {
+        const filter = {
           type: "bandpass",
           frequency: { setValueAtTime: vi.fn() },
           Q: { setValueAtTime: vi.fn() },
           connect: vi.fn(),
+        };
+        filterTypes.push(filter.type);
+        return {
+          get type() {
+            return filter.type;
+          },
+          set type(val: string) {
+            filter.type = val;
+            filterTypes[filterTypes.length - 1] = val;
+          },
+          frequency: filter.frequency,
+          Q: filter.Q,
+          connect: filter.connect,
         };
       }
     }
@@ -180,5 +205,121 @@ describe("SoundEffectsProvider", () => {
 
     fireEvent.keyDown(input, { key: "J" });
     expect(oscCreated).toBe(3);
+  });
+
+  it("synthesizes multi-layered mechanical keyboard acoustics including stabilizer bounce on large keys", () => {
+    playTypingSound("a");
+    expect(oscTypes).toEqual(["triangle"]);
+    expect(bufferSourcesCreated).toBe(2);
+    expect(filterTypes).toEqual(["highpass", "bandpass"]);
+
+    bufferSourcesCreated = 0;
+    filterTypes = [];
+    playTypingSound(" ");
+    expect(bufferSourcesCreated).toBe(3);
+    expect(filterTypes).toEqual(["highpass", "bandpass", "bandpass"]);
+  });
+});
+
+describe("ThemeProvider and left-to-right mode transition", () => {
+  const originalStartViewTransition = (
+    document as Document & { startViewTransition?: unknown }
+  ).startViewTransition;
+  const originalAnimate = document.documentElement.animate;
+
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.classList.remove("light", "dark");
+    delete document.documentElement.dataset.theme;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    (
+      document as unknown as { startViewTransition?: unknown }
+    ).startViewTransition = originalStartViewTransition;
+    document.documentElement.animate = originalAnimate;
+    document.documentElement.classList.remove("light", "dark");
+    delete document.documentElement.dataset.theme;
+  });
+
+  it("toggles between dark and light mode using left-to-right View Transition when available", async () => {
+    const animateSpy = vi.fn();
+    document.documentElement.animate = animateSpy;
+    const startViewTransitionSpy = vi.fn((cb: () => void) => {
+      cb();
+      return {
+        ready: Promise.resolve(),
+        finished: Promise.resolve(),
+      };
+    });
+    (
+      document as unknown as { startViewTransition?: unknown }
+    ).startViewTransition = startViewTransitionSpy;
+
+    render(
+      <ThemeProvider>
+        <FloatingNav activeRoute="/" />
+      </ThemeProvider>
+    );
+
+    const toggle = screen.getByTestId("theme-toggle");
+    expect(document.documentElement).toHaveClass("dark");
+    expect(toggle).toHaveAttribute("aria-label", "Switch to light mode");
+
+    await act(async () => {
+      fireEvent.click(toggle);
+      await Promise.resolve();
+    });
+
+    expect(startViewTransitionSpy).toHaveBeenCalledTimes(1);
+    expect(document.documentElement).toHaveClass("light");
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+    expect(toggle).toHaveAttribute("aria-label", "Switch to dark mode");
+    expect(animateSpy).toHaveBeenCalledWith(
+      { clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] },
+      expect.objectContaining({
+        pseudoElement: "::view-transition-new(root)",
+      })
+    );
+  });
+
+  it("falls back to left-to-right wipe overlay when View Transitions API is unavailable", () => {
+    (
+      document as unknown as { startViewTransition?: unknown }
+    ).startViewTransition = undefined;
+
+    render(
+      <ThemeProvider>
+        <FloatingNav activeRoute="/" />
+      </ThemeProvider>
+    );
+
+    const toggle = screen.getByTestId("theme-toggle");
+    fireEvent.click(toggle);
+
+    const wipe = screen.getByTestId("theme-wipe-overlay");
+    expect(wipe).toHaveClass("theme-ltr-wipe");
+
+    act(() => {
+      vi.advanceTimersByTime(250);
+    });
+    expect(document.documentElement).toHaveClass("light");
+
+    act(() => {
+      vi.advanceTimersByTime(350);
+    });
+    expect(screen.queryByTestId("theme-wipe-overlay")).not.toBeInTheDocument();
   });
 });

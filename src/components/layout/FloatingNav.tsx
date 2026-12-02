@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type RefObject } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -13,13 +13,15 @@ import {
 } from "framer-motion";
 import {
   Briefcase,
-  FileText,
   FolderKanban,
   Home,
   Layers,
   Mail,
+  Moon,
+  Sun,
   type LucideIcon,
 } from "lucide-react";
+import { useTheme } from "@/components/theme/ThemeProvider";
 import { cn } from "@/lib/utils";
 import { scrollToSection } from "@/lib/smooth-scroll";
 
@@ -48,7 +50,6 @@ const NAV_ITEMS: NavItemConfig[] = [
     sectionId: "experience",
   },
   { id: "stack", label: "Stack", href: "/#stack", icon: Layers, sectionId: "stack" },
-  { id: "cv", label: "CV", href: "/cv", icon: FileText },
   {
     id: "contact",
     label: "Contact",
@@ -58,12 +59,51 @@ const NAV_ITEMS: NavItemConfig[] = [
   },
 ];
 
+function useDockSize(
+  mouseX: MotionValue<number>,
+  canMagnify: boolean,
+  ref: RefObject<HTMLElement | null>
+) {
+  const distance = useTransform(mouseX, (val) => {
+    if (!canMagnify || !Number.isFinite(val)) return 999;
+    const bounds = ref.current?.getBoundingClientRect();
+    if (!bounds) return 999;
+    return val - (bounds.x + bounds.width / 2);
+  });
+
+  const targetSize = useTransform(distance, [-130, 0, 130], [36, 52, 36]);
+  return useSpring(targetSize, {
+    mass: 0.15,
+    stiffness: 340,
+    damping: 26,
+  });
+}
+
+function DockTooltip({ label, visible }: { label: string; visible: boolean }) {
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.span
+          role="tooltip"
+          initial={{ opacity: 0, y: -4, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 8, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: -4, filter: "blur(4px)" }}
+          transition={{ duration: 0.16, ease: "easeOut" }}
+          className="pointer-events-none absolute top-full left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-md border border-[var(--border-medium)] bg-[var(--bg-surface)]/95 px-2.5 py-0.5 text-xs font-medium text-[var(--text-ink)] shadow-lg"
+        >
+          {label}
+        </motion.span>
+      )}
+    </AnimatePresence>
+  );
+}
+
 interface DockNavItemProps {
   item: NavItemConfig;
   mouseX: MotionValue<number>;
   isActive: boolean;
   canMagnify: boolean;
-  activeRoute: "/" | "/cv";
+  activeRoute: "/";
   onSelect: (id: string) => void;
 }
 
@@ -77,21 +117,7 @@ function DockNavItem({
 }: DockNavItemProps) {
   const ref = useRef<HTMLAnchorElement>(null);
   const [hovered, setHovered] = useState(false);
-
-  const distance = useTransform(mouseX, (val) => {
-    if (!canMagnify || !Number.isFinite(val)) return 999;
-    const bounds = ref.current?.getBoundingClientRect();
-    if (!bounds) return 999;
-    return val - (bounds.x + bounds.width / 2);
-  });
-
-  const targetSize = useTransform(distance, [-130, 0, 130], [36, 52, 36]);
-  const size = useSpring(targetSize, {
-    mass: 0.15,
-    stiffness: 340,
-    damping: 26,
-  });
-
+  const size = useDockSize(mouseX, canMagnify, ref);
   const Icon = item.icon;
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -124,8 +150,8 @@ function DockNavItem({
           className={cn(
             "relative flex items-center justify-center rounded-full border transition-colors duration-200",
             isActive
-              ? "border-[#4A90E2]/60 bg-[#00509d]/35 text-[#4A90E2]"
-              : "border-white/10 bg-[#1a1817]/90 text-[#c9c2c2] hover:border-white/25 hover:text-white"
+              ? "border-[#4A90E2]/60 bg-[#00509d]/20 text-[#4A90E2]"
+              : "border-[var(--border-subtle)] bg-[var(--bg-nav-item)] text-[var(--text-tertiary)] hover:border-[var(--border-strong)] hover:text-[var(--text-ink)]"
           )}
         >
           {isActive && (
@@ -138,20 +164,53 @@ function DockNavItem({
         </motion.div>
       </Link>
 
-      <AnimatePresence>
-        {hovered && (
-          <motion.span
-            role="tooltip"
-            initial={{ opacity: 0, y: -4, filter: "blur(4px)" }}
-            animate={{ opacity: 1, y: 8, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: -4, filter: "blur(4px)" }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
-            className="pointer-events-none absolute top-full left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#1c1a19]/95 px-2.5 py-0.5 text-xs font-medium text-white shadow-lg"
-          >
-            {item.label}
-          </motion.span>
-        )}
-      </AnimatePresence>
+      <DockTooltip label={item.label} visible={hovered} />
+    </div>
+  );
+}
+
+function DockThemeToggle({
+  mouseX,
+  canMagnify,
+}: {
+  mouseX: MotionValue<number>;
+  canMagnify: boolean;
+}) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [hovered, setHovered] = useState(false);
+  const size = useDockSize(mouseX, canMagnify, ref);
+  const { theme, toggleTheme } = useTheme();
+  const isLight = theme === "light";
+  const label = isLight ? "Dark mode" : "Light mode";
+
+  return (
+    <div className="relative flex flex-col items-center">
+      <button
+        ref={ref}
+        type="button"
+        data-testid="theme-toggle"
+        aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
+        aria-pressed={isLight}
+        onClick={toggleTheme}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        className="relative flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A90E2]"
+      >
+        <motion.div
+          style={canMagnify ? { width: size, height: size } : { width: 38, height: 38 }}
+          className="relative flex items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-nav-item)] text-[var(--text-tertiary)] transition-colors duration-200 hover:border-[#4A90E2]/60 hover:text-[var(--text-ink)]"
+        >
+          {isLight ? (
+            <Moon className="relative z-10 h-4 w-4 shrink-0" strokeWidth={1.9} />
+          ) : (
+            <Sun className="relative z-10 h-4 w-4 shrink-0" strokeWidth={1.9} />
+          )}
+        </motion.div>
+      </button>
+
+      <DockTooltip label={label} visible={hovered} />
     </div>
   );
 }
@@ -159,23 +218,18 @@ function DockNavItem({
 export function FloatingNav({
   activeRoute = "/",
 }: {
-  activeRoute?: "/" | "/cv";
+  activeRoute?: "/";
 }) {
   const mouseX = useMotionValue(Infinity);
   const reducedMotion = useReducedMotion();
   const [finePointer, setFinePointer] = useState(false);
-  const [activeId, setActiveId] = useState(activeRoute === "/cv" ? "cv" : "home");
+  const [activeId, setActiveId] = useState("home");
 
   useEffect(() => {
     setFinePointer(window.matchMedia("(pointer: fine)").matches);
   }, []);
 
   useEffect(() => {
-    if (activeRoute !== "/") {
-      setActiveId("cv");
-      return;
-    }
-
     const sectionIds = ["home", "projects", "experience", "stack", "contact"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
@@ -224,7 +278,7 @@ export function FloatingNav({
           if (canMagnify) mouseX.set(e.clientX);
         }}
         onMouseLeave={() => mouseX.set(Infinity)}
-        className="pointer-events-auto flex items-center gap-2 rounded-full border border-[#b6b4bd]/20 bg-[#222222]/85 px-3 py-1.5 backdrop-blur-md shadow-[0_14px_38px_rgba(0,0,0,0.45)]"
+        className="pointer-events-auto flex items-center gap-2 rounded-full border border-[var(--border-nav)] bg-[var(--bg-nav)] px-3 py-1.5 backdrop-blur-md shadow-[var(--shadow-nav)]"
       >
         {NAV_ITEMS.map((item) => (
           <DockNavItem
@@ -237,6 +291,13 @@ export function FloatingNav({
             onSelect={setActiveId}
           />
         ))}
+
+        <span
+          aria-hidden="true"
+          className="mx-0.5 h-5 w-px bg-[var(--border-medium)]"
+        />
+
+        <DockThemeToggle mouseX={mouseX} canMagnify={canMagnify} />
       </nav>
     </header>
   );

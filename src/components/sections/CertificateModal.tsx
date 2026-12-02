@@ -1,13 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  FileText,
   X,
 } from "lucide-react";
 import {
@@ -123,11 +121,11 @@ export function CertificateModal({
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-white/15 bg-[#1c1a19] p-5 text-white shadow-2xl focus:outline-none sm:p-6"
+            className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[var(--border-medium)] bg-[var(--bg-surface)] p-5 text-[var(--text-ink)] shadow-2xl focus:outline-none sm:p-6"
           >
             {/* Top Modal Chrome */}
             <div className="mb-4 flex items-center justify-between gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#998f8f]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
                 Credential Badge &amp; Certificate
               </span>
               <button
@@ -135,7 +133,7 @@ export function CertificateModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close certificate viewer"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#151312] text-[#998f8f] transition-colors hover:border-white/30 hover:text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-medium)] bg-[var(--bg-inset)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-ink)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -243,24 +241,24 @@ export function CertificateModal({
                     onNavigate((currentIndex - 1 + totalCount) % totalCount)
                   }
                   aria-label="Previous certification"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-[#151312] text-[#c9c2c2] transition-colors hover:border-white/30 hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-medium)] bg-[var(--bg-inset)] text-[var(--text-tertiary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-ink)]"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span className="px-2 font-mono text-xs text-[#998f8f]">
+                <span className="px-2 font-mono text-xs text-[var(--text-muted)]">
                   {currentIndex + 1} / {totalCount}
                 </span>
                 <button
                   type="button"
                   onClick={() => onNavigate((currentIndex + 1) % totalCount)}
                   aria-label="Next certification"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-[#151312] text-[#c9c2c2] transition-colors hover:border-white/30 hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-medium)] bg-[var(--bg-inset)] text-[var(--text-tertiary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-ink)]"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
 
-              {certification.verifyUrl ? (
+              {certification.verifyUrl && (
                 <a
                   href={certification.verifyUrl}
                   target="_blank"
@@ -270,15 +268,6 @@ export function CertificateModal({
                   Open Official Verification
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
-              ) : (
-                <Link
-                  href="/cv"
-                  onClick={onClose}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#151312] px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[#4A90E2] hover:text-[#4A90E2]"
-                >
-                  <FileText className="h-3.5 w-3.5" />
-                  View on Printable CV
-                </Link>
               )}
             </div>
           </motion.div>
