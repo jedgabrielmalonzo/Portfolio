@@ -6,7 +6,7 @@ interface CertificationIssuerLogoProps {
 }
 
 /**
- * Vector emblem seals for each credential issuer (SAP, Google Gemini, Oracle, ADBI).
+ * Vector emblem seals for each credential issuer (SAP, Google Gemini, Oracle, ADBI, Cisco).
  * Pure geometric paths so icons stay crisp at any DPI and without webfont dependencies.
  */
 export function CertificationIssuerLogo({
@@ -105,6 +105,18 @@ export function CertificationIssuerLogo({
             strokeWidth="1.9"
             strokeLinecap="round"
             strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case "cisco":
+      return (
+        <svg viewBox="0 0 32 32" className={className} aria-hidden="true" fill="none">
+          <path
+            d="M4 14.5V18.5M7 11.5V20.5M10 7.5V22.5M13 11.5V20.5M16 14.5V18.5M19 11.5V20.5M22 7.5V22.5M25 11.5V20.5M28 14.5V18.5"
+            stroke="#049FD9"
+            strokeWidth="1.9"
+            strokeLinecap="round"
           />
         </svg>
       );
