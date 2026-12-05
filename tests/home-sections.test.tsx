@@ -8,7 +8,7 @@ import { PROJECTS } from "@/data/projects";
 import { buildFallbackGithubPayload, mergeGithubStats } from "@/lib/portfolio";
 
 describe("ExperienceSection", () => {
-  it("renders all 3 experience roles, 8 certifications, and switches to 4 seminars", () => {
+  it("renders all 3 experience roles, 9 certifications, and switches to 4 seminars", () => {
     render(<ExperienceSection />);
 
     expect(
@@ -19,11 +19,14 @@ describe("ExperienceSection", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/Member — AWS Student Organization/i)).toBeInTheDocument();
 
-    expect(screen.getAllByTestId("cert-card")).toHaveLength(8);
+    expect(screen.getAllByTestId("cert-card")).toHaveLength(9);
     expect(
       screen.getByText(/SAP Certified – SAP Generative AI Developer – ABAP Cloud/i)
     ).toBeInTheDocument();
     expect(screen.getByText(/Networking Basics/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Enterprise Design Thinking Practitioner/i)
+    ).toBeInTheDocument();
 
     const certTab = screen.getByRole("tab", { name: /^Certifications$/i });
     const seminarTab = screen.getByRole("tab", { name: /^Seminars$/i });
@@ -41,7 +44,7 @@ describe("ExperienceSection", () => {
     render(<ExperienceSection />);
 
     const certCards = screen.getAllByTestId("cert-card");
-    expect(certCards).toHaveLength(8);
+    expect(certCards).toHaveLength(9);
 
     const sapCard = certCards[0];
     expect(sapCard.tagName).toBe("A");
@@ -71,6 +74,15 @@ describe("ExperienceSection", () => {
     );
     expect(ciscoCard).toHaveAttribute("target", "_blank");
     expect(ciscoCard).toHaveAttribute("rel", "noopener noreferrer");
+
+    // IBM Enterprise Design Thinking Practitioner cert links to Credly (external)
+    const ibmCard = certCards[8];
+    expect(ibmCard).toHaveAttribute(
+      "href",
+      "https://www.credly.com/badges/14cee3cc-70f6-430f-a941-d7a9a7b51139/public_url"
+    );
+    expect(ibmCard).toHaveAttribute("target", "_blank");
+    expect(ibmCard).toHaveAttribute("rel", "noopener noreferrer");
   });
 });
 

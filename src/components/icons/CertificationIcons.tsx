@@ -6,7 +6,7 @@ interface CertificationIssuerLogoProps {
 }
 
 /**
- * Vector emblem seals for each credential issuer (SAP, Google Gemini, Oracle, ADBI, Cisco).
+ * Vector emblem seals for each credential issuer (SAP, Google Gemini, Oracle, ADBI, Cisco, IBM).
  * Pure geometric paths so icons stay crisp at any DPI and without webfont dependencies.
  */
 export function CertificationIssuerLogo({
@@ -118,6 +118,62 @@ export function CertificationIssuerLogo({
             strokeWidth="1.9"
             strokeLinecap="round"
           />
+        </svg>
+      );
+
+    case "ibm":
+      return (
+        <svg viewBox="0 0 36 36" className={className} aria-hidden="true" fill="none">
+          <g fill="#0F62FE">
+            {/* Bar 1 */}
+            <rect x="2.5" y="11" width="6" height="1.15" />
+            <rect x="10.5" y="11" width="7.8" height="1.15" />
+            <rect x="21.5" y="11" width="3.5" height="1.15" />
+            <rect x="30" y="11" width="3.5" height="1.15" />
+            {/* Bar 2 */}
+            <rect x="2.5" y="12.8" width="6" height="1.15" />
+            <rect x="10.5" y="12.8" width="8.6" height="1.15" />
+            <rect x="21.5" y="12.8" width="4.2" height="1.15" />
+            <rect x="29.3" y="12.8" width="4.2" height="1.15" />
+            {/* Bar 3 */}
+            <rect x="4.3" y="14.6" width="2.4" height="1.15" />
+            <rect x="12" y="14.6" width="2.2" height="1.15" />
+            <rect x="17" y="14.6" width="2.2" height="1.15" />
+            <rect x="22.8" y="14.6" width="2.1" height="1.15" />
+            <rect x="25.3" y="14.6" width="1.6" height="1.15" />
+            <rect x="28.1" y="14.6" width="1.6" height="1.15" />
+            <rect x="30.1" y="14.6" width="2.1" height="1.15" />
+            {/* Bar 4 */}
+            <rect x="4.3" y="16.4" width="2.4" height="1.15" />
+            <rect x="12" y="16.4" width="6.2" height="1.15" />
+            <rect x="22.8" y="16.4" width="2.1" height="1.15" />
+            <rect x="25.9" y="16.4" width="3.2" height="1.15" />
+            <rect x="30.1" y="16.4" width="2.1" height="1.15" />
+            {/* Bar 5 */}
+            <rect x="4.3" y="18.2" width="2.4" height="1.15" />
+            <rect x="12" y="18.2" width="6.2" height="1.15" />
+            <rect x="22.8" y="18.2" width="2.1" height="1.15" />
+            <rect x="26.5" y="18.2" width="2" height="1.15" />
+            <rect x="30.1" y="18.2" width="2.1" height="1.15" />
+            {/* Bar 6 */}
+            <rect x="4.3" y="20" width="2.4" height="1.15" />
+            <rect x="12" y="20" width="2.2" height="1.15" />
+            <rect x="17" y="20" width="2.2" height="1.15" />
+            <rect x="22.8" y="20" width="2.1" height="1.15" />
+            <rect x="26.8" y="20" width="1.4" height="1.15" />
+            <rect x="30.1" y="20" width="2.1" height="1.15" />
+            {/* Bar 7 */}
+            <rect x="2.5" y="21.8" width="6" height="1.15" />
+            <rect x="10.5" y="21.8" width="8.6" height="1.15" />
+            <rect x="21.5" y="21.8" width="3.5" height="1.15" />
+            <rect x="27" y="21.8" width="1" height="1.15" />
+            <rect x="30" y="21.8" width="3.5" height="1.15" />
+            {/* Bar 8 */}
+            <rect x="2.5" y="23.6" width="6" height="1.15" />
+            <rect x="10.5" y="23.6" width="7.8" height="1.15" />
+            <rect x="21.5" y="23.6" width="3.5" height="1.15" />
+            <rect x="30" y="23.6" width="3.5" height="1.15" />
+          </g>
         </svg>
       );
   }

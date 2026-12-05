@@ -19,6 +19,7 @@ const CARD_OFFSETS: Array<{ rot: string; ty: string }> = [
   { rot: "1.6deg", ty: "-2px" },
   { rot: "-2deg", ty: "2px" },
   { rot: "1.9deg", ty: "-2px" },
+  { rot: "-1.6deg", ty: "2px" },
 ];
 
 export function ExperienceSection() {

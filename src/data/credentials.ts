@@ -120,6 +120,16 @@ export const CERTIFICATIONS: CertificationItem[] = [
     verifyUrl:
       "https://www.credly.com/badges/b66cf76d-f870-42f2-9cf4-d5efa55fcdc6/linked_in?t=tpdi85",
   },
+  {
+    id: "ibm-design-thinking-practitioner",
+    title: "Enterprise Design Thinking Practitioner",
+    issuer: "IBM SkillsBuild",
+    issuerKey: "ibm",
+    issued: "December 2026",
+    credentialTrack: "Enterprise Design Thinking",
+    verifyUrl:
+      "https://www.credly.com/badges/14cee3cc-70f6-430f-a941-d7a9a7b51139/public_url",
+  },
 ];
 
 export const SEMINARS: SeminarItem[] = [

@@ -24,7 +24,7 @@ describe("CV grounded data modules", () => {
 
   it("contains exact counts of experience, certifications, seminars, and stack categories", () => {
     expect(EXPERIENCE).toHaveLength(3);
-    expect(CERTIFICATIONS).toHaveLength(8);
+    expect(CERTIFICATIONS).toHaveLength(9);
     expect(SEMINARS).toHaveLength(4);
     expect(STACK_CATEGORIES).toHaveLength(4);
   });
